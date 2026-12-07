@@ -4,21 +4,21 @@
 用法:
     python scripts/generate_quizzes.py --level n5 --limit 2 --batch 2 --effort low
     python scripts/generate_quizzes.py --level n5 --limit 81 --batch 3 --effort low
+    python scripts/generate_quizzes.py --level n4 --limit 200 --batch 3 --workers 4
 """
 
 from __future__ import annotations
 
 import argparse
-import http.client
 import json
-import os
 import random
 import re
-import sys
+import threading
 import time
-import urllib.error
-import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+
+from llm import BatchHandle, LLMError, Progress, call_json, load_env, log
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_DATA = ROOT / "public" / "app-data"
@@ -41,18 +41,6 @@ PROMPT = """请为下面 {level} 语法点各生成 1 道“句型填空”题�
 
 语法点：
 {payload}"""
-
-
-def load_env() -> None:
-    env_path = ROOT / ".env"
-    if not env_path.exists():
-        return
-    for line in env_path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        os.environ.setdefault(key.strip(), value.strip())
 
 
 def load_json(path: Path):
@@ -95,63 +83,6 @@ def canonical_pattern(value: str, all_patterns: list[str]) -> str | None:
         if pattern_core(pattern) == core:
             return pattern
     return None
-
-
-def call_llm(prompt: str, effort: str) -> tuple[str, dict]:
-    api_key = os.environ.get("LLM_API_KEY")
-    if not api_key:
-        raise SystemExit("缺少 LLM_API_KEY。请先配置 .env。")
-    base_url = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com/v1").rstrip("/")
-    model = os.environ.get("LLM_MODEL", "deepseek-flash")
-    payload = {
-        "model": model,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": prompt},
-        ],
-    }
-    if effort == "none":
-        payload["thinking"] = {"type": "disabled"}
-    else:
-        payload["thinking"] = {"type": "enabled"}
-        payload["reasoning_effort"] = effort
-    request = urllib.request.Request(
-        f"{base_url}/chat/completions",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
-        method="POST",
-    )
-    with urllib.request.urlopen(request, timeout=600) as response:
-        data = json.loads(response.read().decode("utf-8"))
-    message = data["choices"][0]["message"]
-    return message.get("content") or "", data.get("usage", {})
-
-
-def format_usage(usage: dict) -> str:
-    prompt_tokens = usage.get("prompt_tokens", 0)
-    completion_tokens = usage.get("completion_tokens", 0)
-    total_tokens = usage.get("total_tokens", 0)
-    details = usage.get("completion_tokens_details") or {}
-    reasoning_tokens = details.get("reasoning_tokens")
-    parts = [f"输入 {prompt_tokens}", f"输出 {completion_tokens}"]
-    if reasoning_tokens is not None:
-        parts.append(f"思考 {reasoning_tokens}")
-    parts.append(f"总计 {total_tokens}")
-    return " / ".join(parts)
-
-
-def parse_json_array(text: str) -> list[dict]:
-    text = text.strip()
-    text = re.sub(r"^```(?:json)?\s*", "", text)
-    text = re.sub(r"\s*```$", "", text)
-    start = text.find("[")
-    end = text.rfind("]")
-    if start >= 0 and end > start:
-        text = text[start : end + 1]
-    data = json.loads(text)
-    if not isinstance(data, list):
-        raise ValueError("模型没有返回 JSON 数组")
-    return data
 
 
 def build_distractor_map(entries: list[dict], rng: random.Random, count: int = 12) -> dict[str, list[str]]:
@@ -231,11 +162,15 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=20, help="本次最多处理多少个语法点")
     parser.add_argument("--batch", type=int, default=3, help="每批请求多少个语法点")
     parser.add_argument("--per-point", type=int, default=1, help="每个语法点目标题数")
+    parser.add_argument("--workers", type=int, default=1, help="并发批次数，默认 1（串行）")
     parser.add_argument("--effort", choices=["none", "low", "high", "max"], default="low")
     parser.add_argument("--force", action="store_true", help="覆盖已有题目")
     parser.add_argument("--dry-run", action="store_true", help="只打印提示词")
-    parser.add_argument("--sleep", type=float, default=0.5)
+    parser.add_argument("--sleep", type=float, default=0.5, help="提交批次的间隔秒数")
     args = parser.parse_args()
+
+    if args.workers < 1:
+        raise SystemExit("--workers 至少为 1。")
 
     load_env()
     grammar = load_json(APP_DATA / f"grammar.{args.level}.json")
@@ -255,7 +190,7 @@ def main() -> None:
         selected = [entry for entry in grammar if is_single_blank_pattern(entry["pattern"])]
     selected = selected[: args.limit]
     if not selected:
-        print("所有语法点都已有题目。")
+        log("所有语法点都已有题目。")
         return
     if args.force:
         selected_ids = {entry["id"] for entry in selected}
@@ -269,76 +204,91 @@ def main() -> None:
     distractor_map = build_distractor_map(grammar, rng)
     source_by_id = {entry["id"]: entry for entry in grammar}
 
-    for start in range(0, len(selected), args.batch):
-        batch = selected[start : start + args.batch]
-        payload = []
-        for entry in batch:
-            payload.append(
-                {
-                    "grammar_id": entry["id"],
-                    "pattern": entry["pattern"],
-                    "reading": entry.get("reading"),
-                    "meaning_zh": entry.get("meaning_zh") or entry.get("meaning"),
-                    "formation_zh": entry.get("formation_zh"),
-                    "examples": [
-                        {"ja": example.get("ja", ""), "zh": example.get("zh", "")}
-                        for example in entry.get("examples", [])[:2]
-                    ],
-                    "distractor_candidates": distractor_map[entry["id"]],
-                }
-            )
-        prompt = PROMPT.replace("{level}", args.level.upper()).replace(
+    batches = [selected[start : start + args.batch] for start in range(0, len(selected), args.batch)]
+    progress = Progress(
+        f"填空题 {args.level.upper()}",
+        len(selected),
+        args.batch,
+        skipped=len(grammar) - len(selected),
+        skipped_label="未纳入",
+        unit="个语法点",
+        workers=args.workers,
+    )
+    progress.header(f"effort={args.effort} · 每点 {args.per_point} 题")
+
+    def build_prompt(batch: list[dict]) -> str:
+        payload = [
+            {
+                "grammar_id": entry["id"],
+                "pattern": entry["pattern"],
+                "reading": entry.get("reading"),
+                "meaning_zh": entry.get("meaning_zh") or entry.get("meaning"),
+                "formation_zh": entry.get("formation_zh"),
+                "examples": [
+                    {"ja": example.get("ja", ""), "zh": example.get("zh", "")}
+                    for example in entry.get("examples", [])[:2]
+                ],
+                "distractor_candidates": distractor_map[entry["id"]],
+            }
+            for entry in batch
+        ]
+        return PROMPT.replace("{level}", args.level.upper()).replace(
             "{payload}", json.dumps(payload, ensure_ascii=False, indent=2)
         )
-        if args.dry_run:
-            print(prompt)
+
+    if args.dry_run:
+        log(build_prompt(batches[0]))
+        return
+
+    lock = threading.Lock()
+
+    def process(handle: BatchHandle, batch: list[dict]) -> None:
+        progress.batch_begin(handle)
+        label = f"第 {handle.first}-{handle.first + handle.count - 1} 个语法点"
+        try:
+            results, usage, elapsed = call_json(SYSTEM_PROMPT, build_prompt(batch), args.effort, label=label)
+        except LLMError as error:
+            progress.batch_failed(handle, error)
             return
-        print(f"生成 {args.level.upper()} 第 {start + 1}-{start + len(batch)} 个语法点…")
-        last_error = None
-        for attempt in range(3):
-            try:
-                started_at = time.perf_counter()
-                content, usage = call_llm(prompt, args.effort)
-                elapsed = time.perf_counter() - started_at
-                results = parse_json_array(content)
-                print(f"  完成 {elapsed:.1f}s · effort={args.effort} · {format_usage(usage)}")
-                break
-            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException, OSError, ValueError) as error:
-                last_error = error
-                wait = 2 ** attempt
-                print(f"  失败：{error}；{wait}s 后重试")
-                time.sleep(wait)
-        else:
-            print(f"  跳过本批次：{last_error}", file=sys.stderr)
-            continue
+        batch_ids = {entry["id"] for entry in batch}
+        # 每个批次用独立随机源，结果不随并发数变化
+        batch_rng = random.Random(20261207 + int(args.level[1:]) + handle.index)
+        with lock:
+            accepted = 0
+            for raw in results:
+                grammar_id = str(raw.get("grammar_id", "")) if isinstance(raw, dict) else ""
+                entry = source_by_id.get(grammar_id)
+                if not entry or grammar_id not in batch_ids:
+                    continue
+                if len(by_grammar.get(grammar_id, [])) >= args.per_point:
+                    continue
+                normalized = normalize_question(raw, entry, all_patterns, batch_rng)
+                if not normalized:
+                    continue
+                if any(
+                    item.get("grammar_id") == grammar_id and item.get("prompt") == normalized["prompt"]
+                    for item in overlay
+                ):
+                    continue
+                overlay.append(normalized)
+                by_grammar.setdefault(grammar_id, []).append(normalized)
+                accepted += 1
+            save_json(overlay_path, overlay)
+        progress.batch_done(handle, accepted, usage, elapsed)
 
-        accepted = 0
-        for raw in results:
-            grammar_id = str(raw.get("grammar_id", "")) if isinstance(raw, dict) else ""
-            entry = source_by_id.get(grammar_id)
-            if not entry or grammar_id not in {item["id"] for item in batch}:
-                continue
-            if len(by_grammar.get(grammar_id, [])) >= args.per_point:
-                continue
-            normalized = normalize_question(raw, entry, all_patterns, rng)
-            if not normalized:
-                continue
-            if any(
-                item.get("grammar_id") == grammar_id and item.get("prompt") == normalized["prompt"]
-                for item in overlay
-            ):
-                continue
-            overlay.append(normalized)
-            by_grammar.setdefault(grammar_id, []).append(normalized)
-            accepted += 1
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        futures = []
+        for index, batch in enumerate(batches):
+            handle = progress.batch_start(index * args.batch + 1, len(batch))
+            futures.append(executor.submit(process, handle, batch))
+            if args.sleep and index + 1 < len(batches):
+                time.sleep(args.sleep)
+        for future in as_completed(futures):
+            future.result()
 
-        save_json(overlay_path, overlay)
-        print(f"  接受 {accepted}/{len(batch)} 个语法点")
-        if start + args.batch < len(selected):
-            time.sleep(args.sleep)
-
+    progress.finish(overlay_path)
     covered = sum(1 for entry in grammar if len(by_grammar.get(entry["id"], [])) >= args.per_point)
-    print(f"覆盖：{covered}/{len(grammar)} 个语法点 -> {overlay_path}")
+    log(f"覆盖：{covered}/{len(grammar)} 个语法点")
 
 
 if __name__ == "__main__":
