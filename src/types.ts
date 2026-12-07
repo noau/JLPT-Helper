@@ -45,6 +45,13 @@ export interface Kanji {
   supplementary?: boolean
 }
 
+export interface GrammarDetailZh {
+  usage?: string
+  nuance?: string
+  contrast?: string
+  pitfall?: string
+}
+
 export interface Grammar {
   id: string
   pattern: string
@@ -59,6 +66,7 @@ export interface Grammar {
   tags: string[]
   notes?: string
   notes_zh?: string
+  detail_zh?: GrammarDetailZh
 }
 
 export interface Token {

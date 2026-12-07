@@ -98,6 +98,8 @@ def merge_grammar(entries: list[dict], overlay: list[dict]) -> list[dict]:
             item["meaning_zh"] = zh["meaning_zh"]
         if zh.get("notes_zh"):
             item["notes_zh"] = zh["notes_zh"]
+        if zh.get("detail_zh"):
+            item["detail_zh"] = zh["detail_zh"]
         item["formation_zh"] = zh.get("formation_zh") or localize_formation(entry.get("formation", ""))
         examples_zh = {ex.get("ja"): ex.get("zh") for ex in zh.get("examples", []) if ex.get("zh")}
         examples = []
@@ -280,12 +282,14 @@ def count_zh(kind: str, entries: list[dict]) -> dict:
     if kind == "grammar":
         with_meaning = sum(1 for e in entries if e.get("meaning_zh"))
         with_notes = sum(1 for e in entries if e.get("notes_zh"))
+        with_detail = sum(1 for e in entries if e.get("detail_zh"))
         examples = [ex for e in entries for ex in e.get("examples", [])]
         with_examples = sum(1 for e in entries for ex in e.get("examples", []) if ex.get("zh"))
         return {
             "entries": len(entries),
             "meaning_zh": with_meaning,
             "notes_zh": with_notes,
+            "detail_zh": with_detail,
             "examples": len(examples),
             "examples_zh": with_examples,
         }

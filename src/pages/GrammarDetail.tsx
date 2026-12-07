@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Bookmark, BookmarkCheck } from 'lucide-react'
 import { loadAllGrammar } from '../data/loader'
-import type { Grammar } from '../types'
+import type { Grammar, GrammarDetailZh } from '../types'
 import { useProgress } from '../store/progress'
 import { Furigana } from '../lib/furigana'
 import { Segmented } from '../components/ui/Chip'
@@ -21,6 +21,13 @@ const STATUS_OPTIONS: { value: StatusChoice; label: string }[] = [
 
 const ICON_BUTTON =
   'flex h-9 w-9 items-center justify-center rounded-md border border-border text-fg-muted transition-colors hover:border-border-strong hover:text-accent'
+
+const DETAIL_FIELDS: { key: keyof GrammarDetailZh; label: string }[] = [
+  { key: 'usage', label: '用法' },
+  { key: 'nuance', label: '语气' },
+  { key: 'contrast', label: '易混对比' },
+  { key: 'pitfall', label: '常见错误' },
+]
 
 function dueLabel(due: Date): string {
   const days = Math.round((due.getTime() - Date.now()) / 86400000)
@@ -141,6 +148,23 @@ export function GrammarDetail() {
               {entry.notes_zh && (
                 <p className="mt-2 text-xs leading-body text-fg-muted">{entry.notes}</p>
               )}
+            </Section>
+          )}
+
+          {entry.detail_zh && (
+            <Section title="详解">
+              <div className="space-y-3">
+                {DETAIL_FIELDS.map(({ key, label }) => {
+                  const text = entry.detail_zh?.[key]
+                  if (!text) return null
+                  return (
+                    <div key={key}>
+                      <p className="text-xs font-medium text-fg-muted">{label}</p>
+                      <p className="mt-1 text-sm leading-body text-fg-secondary">{text}</p>
+                    </div>
+                  )
+                })}
+              </div>
             </Section>
           )}
         </div>
