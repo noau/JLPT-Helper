@@ -1,8 +1,9 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { BookOpen, Languages, Search, UserRound } from 'lucide-react'
+import { BookOpen, Languages, PenLine, Search, UserRound } from 'lucide-react'
 
 const NAV_ITEMS = [
   { to: '/grammar', label: '语法', icon: BookOpen },
+  { to: '/writing', label: '写作', icon: PenLine },
   { to: '/reading', label: '阅读', icon: Languages },
   { to: '/browse', label: '浏览', icon: Search },
   { to: '/me', label: '我的', icon: UserRound },

@@ -106,6 +106,47 @@ export interface QuizItem {
   example_zh?: string
 }
 
+export type WritingAssessment = 'correct' | 'wrong' | 'unused' | 'unsure'
+
+export interface WritingWordPrompt {
+  id: string
+  word: string
+  reading: string
+  meanings: string[]
+  meanings_zh?: string[]
+  level: Level
+  pos: string[]
+}
+
+export interface WritingGrammarPrompt {
+  id: string
+  pattern: string
+  reading?: string | null
+  level: Level
+  meaning: string
+  meaning_zh?: string
+  formation_zh?: string
+}
+
+export interface WritingDraft {
+  levels: Level[]
+  word: WritingWordPrompt
+  grammars: WritingGrammarPrompt[]
+  text: string
+  updatedAt: string
+}
+
+export interface WritingSession {
+  id: string
+  createdAt: string
+  levels: Level[]
+  word: WritingWordPrompt
+  grammars: WritingGrammarPrompt[]
+  text: string
+  assessments: Record<string, WritingAssessment>
+  completedAt: string
+}
+
 export interface ZhCoverageKind {
   entries: number
   [key: string]: number

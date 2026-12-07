@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs'
+import type { WritingDraft, WritingSession } from '../types'
 
 export type GrammarStatus = 'new' | 'learning' | 'known'
 
@@ -19,10 +20,15 @@ interface ProgressState {
   grammar: Record<string, GrammarProgress>
   favorites: string[]
   settings: Settings
+  writingDraft: WritingDraft | null
+  writingHistory: WritingSession[]
   reviewGrammar: (id: string, rating: Grade) => void
   setGrammarStatus: (id: string, status: GrammarStatus) => void
   toggleFavorite: (id: string) => void
   setSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => void
+  saveWritingDraft: (draft: WritingDraft) => void
+  clearWritingDraft: () => void
+  saveWritingSession: (session: WritingSession) => void
   exportState: () => string
   importState: (raw: string) => boolean
   reset: () => void
@@ -47,6 +53,8 @@ export const useProgress = create<ProgressState>()(
       grammar: initialGrammar,
       favorites: [],
       settings: { showFurigana: true, showZh: true },
+      writingDraft: null,
+      writingHistory: [],
       reviewGrammar: (id, rating) =>
         set((state) => {
           const stored = state.grammar[id]?.card
@@ -77,9 +85,20 @@ export const useProgress = create<ProgressState>()(
         })),
       setSetting: (key, value) =>
         set((state) => ({ settings: { ...state.settings, [key]: value } })),
+      saveWritingDraft: (draft) => set({ writingDraft: draft }),
+      clearWritingDraft: () => set({ writingDraft: null }),
+      saveWritingSession: (session) =>
+        set((state) => ({
+          writingHistory: [session, ...state.writingHistory].slice(0, 100),
+          writingDraft: null,
+        })),
       exportState: () => {
-        const { grammar, favorites, settings } = get()
-        return JSON.stringify({ grammar, favorites, settings }, null, 2)
+        const { grammar, favorites, settings, writingDraft, writingHistory } = get()
+        return JSON.stringify(
+          { grammar, favorites, settings, writingDraft, writingHistory },
+          null,
+          2,
+        )
       },
       importState: (raw) => {
         try {
@@ -92,13 +111,27 @@ export const useProgress = create<ProgressState>()(
               showFurigana: data.settings?.showFurigana ?? true,
               showZh: data.settings?.showZh ?? true,
             },
+            writingDraft:
+              data.writingDraft && typeof data.writingDraft === 'object'
+                ? data.writingDraft
+                : null,
+            writingHistory: Array.isArray(data.writingHistory)
+              ? data.writingHistory.slice(0, 100)
+              : [],
           })
           return true
         } catch {
           return false
         }
       },
-      reset: () => set({ grammar: {}, favorites: [], settings: { showFurigana: true, showZh: true } }),
+      reset: () =>
+        set({
+          grammar: {},
+          favorites: [],
+          settings: { showFurigana: true, showZh: true },
+          writingDraft: null,
+          writingHistory: [],
+        }),
     }),
     { name: 'jlpt-helper-progress', version: 1 },
   ),

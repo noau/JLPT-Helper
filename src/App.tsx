@@ -3,6 +3,7 @@ import { Layout } from './components/Layout'
 import { GrammarList } from './pages/GrammarList'
 import { GrammarDetail } from './pages/GrammarDetail'
 import { GrammarPractice } from './pages/GrammarPractice'
+import { Writing } from './pages/Writing'
 import { Reading } from './pages/Reading'
 import { Browse } from './pages/Browse'
 import { VocabDetail } from './pages/VocabDetail'
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="grammar" element={<GrammarList />} />
           <Route path="grammar/:id" element={<GrammarDetail />} />
           <Route path="practice" element={<GrammarPractice />} />
+          <Route path="writing" element={<Writing />} />
           <Route path="reading" element={<Reading />} />
           <Route path="browse" element={<Browse />} />
           <Route path="browse/vocab/:id" element={<VocabDetail />} />
