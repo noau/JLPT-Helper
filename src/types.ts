@@ -104,7 +104,7 @@ export interface QuizItem {
   id: string
   grammar_id: string
   level: Level
-  type: 'meaning' | 'blank'
+  type: 'meaning' | 'blank' | 'variant'
   source?: 'llm' | 'rule'
   prompt: string
   options: string[]

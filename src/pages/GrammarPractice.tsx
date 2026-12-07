@@ -21,6 +21,18 @@ const LEVEL_OPTIONS: { value: LevelFilter; label: string }[] = [
   ...ACTIVE_LEVELS.map((level) => ({ value: level as LevelFilter, label: level })),
 ]
 
+const TYPE_LABEL: Record<QuizItem['type'], string> = {
+  meaning: '看释义选语法',
+  blank: '句型填空',
+  variant: '变体填空',
+}
+
+const TYPE_HINT: Record<QuizItem['type'], string> = {
+  meaning: '中文释义',
+  blank: '选出正确的语法',
+  variant: '选出正确的形式',
+}
+
 function shuffle<T>(items: T[]): T[] {
   const copy = [...items]
   for (let index = copy.length - 1; index > 0; index -= 1) {
@@ -174,7 +186,7 @@ export function GrammarPractice() {
               <span>
                 {index + 1} / {items.length}
               </span>
-              <span>{current.type === 'meaning' ? '看释义选语法' : '句型填空'}</span>
+              <span>{TYPE_LABEL[current.type]}</span>
             </div>
             <ProgressBar
               className="mt-2"
@@ -186,13 +198,13 @@ export function GrammarPractice() {
           <div className="border-t border-border py-6">
             <div className="flex items-center gap-2">
               <LevelBadge level={current.level} />
-              <span className="text-xs text-fg-muted">
-                {current.type === 'meaning' ? '中文释义' : '选出正确的语法'}
-              </span>
+              <span className="text-xs text-fg-muted">{TYPE_HINT[current.type]}</span>
             </div>
 
             <div className="mt-4">
-              {current.type === 'blank' ? (
+              {current.type === 'meaning' ? (
+                <p className="text-lg font-medium leading-body text-fg">{current.prompt}</p>
+              ) : (
                 <p className="jp text-lg leading-reading text-fg">
                   {current.prompt.split('____').map((part, partIndex, array) => (
                     <span key={`${part}-${partIndex}`}>
@@ -203,8 +215,6 @@ export function GrammarPractice() {
                     </span>
                   ))}
                 </p>
-              ) : (
-                <p className="text-lg font-medium leading-body text-fg">{current.prompt}</p>
               )}
             </div>
           </div>
