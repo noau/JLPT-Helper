@@ -5,8 +5,29 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#F6F3EC" />
     <title>JLPT Helper · 中文备考</title>
+    <script>
+      // 首屏前应用主题，避免闪烁。存储 key 与 src/store/progress.ts 的 persist name 保持一致。
+      ;(function () {
+        try {
+          var raw = localStorage.getItem('jlpt-helper-progress')
+          var settings = raw ? (JSON.parse(raw).state || {}).settings : null
+          var theme = (settings && settings.theme) || 'system'
+          var dark =
+            theme === 'dark' ||
+            (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          var root = document.documentElement
+          root.classList.toggle('dark', dark)
+          root.dataset.fontSize = (settings && settings.fontSize) || 'md'
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#161311' : '#f6f3ec')
+        } catch (error) {
+          /* 存储不可用时回落到默认主题 */
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

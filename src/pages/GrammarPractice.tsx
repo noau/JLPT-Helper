@@ -1,13 +1,25 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, CheckCircle2, RotateCcw } from 'lucide-react'
+import { CheckCircle2, RotateCcw } from 'lucide-react'
 import { Rating } from 'ts-fsrs'
 import { loadAllQuizzes } from '../data/loader'
 import type { Level, QuizItem } from '../types'
 import { ACTIVE_LEVELS } from '../types'
 import { useProgress } from '../store/progress'
-import { LevelBadge } from '../components/LevelBadge'
-import { EmptyState, ErrorState, Loading } from '../components/States'
+import { cx, isTypingTarget, READING_COLUMN } from '../lib/ui'
+import { Button, buttonClass } from '../components/ui/Button'
+import { Segmented } from '../components/ui/Chip'
+import { ProgressBar } from '../components/ui/ProgressBar'
+import { BackLink } from '../components/ui/Section'
+import { LevelBadge } from '../components/ui/LevelBadge'
+import { EmptyState, ErrorState, Loading } from '../components/ui/States'
+
+type LevelFilter = Level | 'ALL'
+
+const LEVEL_OPTIONS: { value: LevelFilter; label: string }[] = [
+  { value: 'ALL', label: '全部' },
+  ...ACTIVE_LEVELS.map((level) => ({ value: level as LevelFilter, label: level })),
+]
 
 function shuffle<T>(items: T[]): T[] {
   const copy = [...items]
@@ -63,25 +75,26 @@ export function GrammarPractice() {
 
   const current = items[index]
 
-  const choose = (option: string) => {
-    if (selected || !current) return
-    const correct = option === current.answer
-    setSelected(option)
-    if (correct) setScore((value) => value + 1)
-    if (!reviewedIds.has(current.grammar_id)) {
-      reviewGrammar(current.grammar_id, correct ? Rating.Good : Rating.Again)
-      setReviewedIds((value) => new Set(value).add(current.grammar_id))
-      setProgressNote(
-        correct
-          ? '已更新这个语法点的复习卡。'
-          : '答错了，已标记为学习中，稍后会再出现。',
-      )
-    } else {
-      setProgressNote('这个语法点本次已经记录过，不重复更新。')
-    }
-  }
+  const choose = useCallback(
+    (option: string) => {
+      if (selected || !current) return
+      const correct = option === current.answer
+      setSelected(option)
+      if (correct) setScore((value) => value + 1)
+      if (!reviewedIds.has(current.grammar_id)) {
+        reviewGrammar(current.grammar_id, correct ? Rating.Good : Rating.Again)
+        setReviewedIds((value) => new Set(value).add(current.grammar_id))
+        setProgressNote(
+          correct ? '已更新这个语法点的复习卡。' : '答错了，已标记为学习中，稍后会再出现。',
+        )
+      } else {
+        setProgressNote('这个语法点本次已经记录过，不重复更新。')
+      }
+    },
+    [current, reviewedIds, reviewGrammar, selected],
+  )
 
-  const next = () => {
+  const next = useCallback(() => {
     if (!selected) return
     if (index + 1 >= items.length) {
       setFinished(true)
@@ -89,55 +102,65 @@ export function GrammarPractice() {
     }
     setIndex((value) => value + 1)
     setSelected(null)
-  }
+  }, [index, items.length, selected])
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      if (isTypingTarget(event.target)) return
+      if (finished || !current) return
+      if (!selected) {
+        const optionIndex = Number(event.key) - 1
+        if (optionIndex >= 0 && optionIndex < current.options.length) {
+          event.preventDefault()
+          choose(current.options[optionIndex])
+        }
+        return
+      }
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        next()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [choose, current, finished, next, selected])
 
   if (loading) return <Loading label="正在准备练习题…" />
   if (error) return <ErrorState message={error} onRetry={retry} />
 
   return (
-    <div className="space-y-5">
-      <div className="flex items-center justify-between">
-        <Link to="/grammar" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
-          <ArrowLeft size={16} />
-          返回语法
-        </Link>
-        <div className="flex gap-1.5">
-          {ACTIVE_LEVELS.map((level) => (
-            <button
-              key={level}
-              onClick={() => setSearchParams(level === selectedLevel ? {} : { level })}
-              className={`rounded-full border px-2.5 py-1 text-xs ${
-                selectedLevel === level ? 'border-accent bg-accent text-card' : 'border-line text-muted'
-              }`}
-            >
-              {level}
-            </button>
-          ))}
-        </div>
+    <div className={READING_COLUMN}>
+      <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+        <BackLink to="/practice" label="练习" />
+        <Segmented
+          label="测验级别"
+          value={selectedLevel ?? 'ALL'}
+          onChange={(value) => setSearchParams(value === 'ALL' ? {} : { level: value })}
+          options={LEVEL_OPTIONS}
+        />
       </div>
 
       {finished ? (
-        <div className="rounded-2xl border border-line bg-card p-8 text-center">
-          <div className="text-xs text-muted">本组完成</div>
-          <div className="mt-2 text-3xl font-semibold">
+        <div className="border-t border-border py-12 text-center">
+          <p className="text-xs text-fg-muted">本组完成</p>
+          <p className="mt-2 text-3xl font-semibold text-fg">
             {score}
-            <span className="text-base font-normal text-muted"> / {items.length}</span>
-          </div>
-          <p className="mt-2 text-sm text-muted">
+            <span className="text-base font-normal text-fg-muted"> / {items.length}</span>
+          </p>
+          <p className="mt-2 text-sm text-fg-muted">
             {score === items.length ? '全对，继续保持。' : '错题可以回到语法详情再复习一次。'}
           </p>
           {reviewedIds.size > 0 && (
-            <p className="mt-1 text-xs text-muted">本次已更新 {reviewedIds.size} 个语法点的复习进度。</p>
+            <p className="mt-1 text-xs text-fg-muted">
+              本次已更新 {reviewedIds.size} 个语法点的复习进度。
+            </p>
           )}
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <button
-              onClick={() => start(pool)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-sm text-card"
-            >
-              <RotateCcw size={16} />
+            <Button icon={<RotateCcw size={16} />} onClick={() => start(pool)}>
               再来一组
-            </button>
-            <Link to="/grammar" className="rounded-xl border border-line px-4 py-2 text-sm text-muted">
+            </Button>
+            <Link to="/grammar" className={buttonClass('secondary')}>
               返回语法
             </Link>
           </div>
@@ -146,99 +169,121 @@ export function GrammarPractice() {
         <EmptyState title="暂时没有练习题" hint="运行 python scripts/build_quizzes.py 生成练习题。" />
       ) : (
         <>
-          <div>
-            <div className="flex items-center justify-between text-xs text-muted">
+          <div className="border-t border-border py-6">
+            <div className="flex items-center justify-between text-xs text-fg-muted">
               <span>
                 {index + 1} / {items.length}
               </span>
               <span>{current.type === 'meaning' ? '看释义选语法' : '句型填空'}</span>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
-              <div
-                className="h-full rounded-full bg-accent transition-all"
-                style={{ width: `${((index + (selected ? 1 : 0)) / items.length) * 100}%` }}
-              />
-            </div>
+            <ProgressBar
+              className="mt-2"
+              value={index + (selected ? 1 : 0)}
+              max={items.length}
+            />
           </div>
 
-          <div className="rounded-2xl border border-line bg-card p-5">
-            <div className="flex items-center justify-between">
+          <div className="border-t border-border py-6">
+            <div className="flex items-center gap-2">
               <LevelBadge level={current.level} />
-              <span className="text-xs text-muted">{current.type === 'meaning' ? '中文释义' : '选出正确的语法'}</span>
+              <span className="text-xs text-fg-muted">
+                {current.type === 'meaning' ? '中文释义' : '选出正确的语法'}
+              </span>
             </div>
 
             <div className="mt-4">
               {current.type === 'blank' ? (
-                <div className="jp text-lg leading-loose">
+                <p className="jp text-lg leading-reading text-fg">
                   {current.prompt.split('____').map((part, partIndex, array) => (
                     <span key={`${part}-${partIndex}`}>
                       {part}
                       {partIndex < array.length - 1 && (
-                        <span className="mx-1 inline-block min-w-16 border-b-2 border-accent/60 align-middle" />
+                        <span className="mx-1 inline-block min-w-16 border-b-2 border-accent align-middle" />
                       )}
                     </span>
                   ))}
-                </div>
+                </p>
               ) : (
-                <div className="text-lg font-medium leading-8">{current.prompt}</div>
+                <p className="text-lg font-medium leading-body text-fg">{current.prompt}</p>
               )}
             </div>
           </div>
 
-          <div className="space-y-2">
-            {current.options.map((option) => {
+          <div className="space-y-2 border-t border-border py-6">
+            {current.options.map((option, optionIndex) => {
               const isAnswer = option === current.answer
               const isPicked = option === selected
-              let style = 'border-line bg-card hover:border-accent/40'
+              let style = 'border-border bg-surface hover:border-border-strong'
               if (selected) {
-                if (isAnswer) style = 'border-moss bg-moss-soft text-moss'
+                if (isAnswer) style = 'border-success bg-success-soft text-success'
                 else if (isPicked) style = 'border-accent bg-accent-soft text-accent'
-                else style = 'border-line bg-card text-muted'
+                else style = 'border-border bg-surface text-fg-muted'
               }
               return (
                 <button
                   key={option}
+                  type="button"
                   onClick={() => choose(option)}
                   disabled={Boolean(selected)}
-                  className={`jp block w-full rounded-xl border px-4 py-3 text-left text-base transition-colors ${style}`}
+                  className={cx(
+                    'jp flex w-full items-start gap-3 rounded-md border px-4 py-3 text-left text-base transition-colors',
+                    style,
+                  )}
                 >
-                  {option}
+                  <span className="mt-1 shrink-0 text-xs text-fg-muted">{optionIndex + 1}</span>
+                  <span className="min-w-0">{option}</span>
                 </button>
               )
             })}
+            {!selected && (
+              <p className="pt-1 text-xs text-fg-faint">按 1–{current.options.length} 选择选项</p>
+            )}
           </div>
 
           {selected && (
-            <div className="rounded-2xl border border-line bg-card p-5">
+            <div className="border-t border-border py-6">
               <div className="flex items-center gap-2">
-                <span className={`rounded-full px-2 py-0.5 text-xs ${selected === current.answer ? 'bg-moss-soft text-moss' : 'bg-accent-soft text-accent'}`}>
+                <span
+                  className={cx(
+                    'rounded-pill px-2 py-0.5 text-xs',
+                    selected === current.answer
+                      ? 'bg-success-soft text-success'
+                      : 'bg-accent-soft text-accent',
+                  )}
+                >
                   {selected === current.answer ? '回答正确' : '回答错误'}
                 </span>
-                <span className="jp text-sm font-medium">{current.explanation.pattern}</span>
+                <span className="jp text-sm font-medium text-fg">{current.explanation.pattern}</span>
               </div>
-              <p className="mt-2 text-sm">{current.explanation.meaning_zh ?? current.explanation.meaning}</p>
+              <p className="mt-2 text-sm text-fg">
+                {current.explanation.meaning_zh ?? current.explanation.meaning}
+              </p>
               {current.explanation.meaning_zh && (
-                <p className="mt-0.5 text-xs text-muted">{current.explanation.meaning}</p>
+                <p className="mt-0.5 text-xs text-fg-muted">{current.explanation.meaning}</p>
               )}
               {current.explanation.formation_zh && (
-                <p className="jp mt-2 text-xs text-muted">接续：{current.explanation.formation_zh}</p>
+                <p className="jp mt-2 text-xs text-fg-muted">
+                  接续：{current.explanation.formation_zh}
+                </p>
               )}
               {current.example && (
-                <div className="mt-3 border-t border-line pt-3">
-                  <div className="jp text-sm leading-7">{current.example}</div>
-                  {current.example_zh && <div className="mt-1 text-xs text-muted">{current.example_zh}</div>}
+                <div className="mt-3 border-t border-border pt-3">
+                  <p className="jp text-sm leading-body text-fg">{current.example}</p>
+                  {current.example_zh && (
+                    <p className="mt-1 text-xs text-fg-muted">{current.example_zh}</p>
+                  )}
                 </div>
               )}
               {(current.explanation.notes_zh ?? current.explanation.notes) && (
-                <p className="mt-3 text-xs leading-6 text-muted">
+                <p className="mt-3 text-xs leading-body text-fg-muted">
                   {current.explanation.notes_zh ?? current.explanation.notes}
                 </p>
               )}
               {progressNote && (
-                <div className="mt-3 flex items-center gap-1.5 text-xs text-moss">
+                <p className="mt-3 flex items-center gap-1.5 text-xs text-success">
                   <CheckCircle2 size={14} />
                   {progressNote}
-                </div>
+                </p>
               )}
               <Link
                 to={`/grammar/${current.grammar_id}`}
@@ -246,12 +291,9 @@ export function GrammarPractice() {
               >
                 查看语法详情 →
               </Link>
-              <button
-                onClick={next}
-                className="mt-4 w-full rounded-xl bg-accent px-4 py-2.5 text-sm text-card"
-              >
+              <Button fullWidth className="mt-4" onClick={next}>
                 {index + 1 >= items.length ? '查看结果' : '下一题'}
-              </button>
+              </Button>
             </div>
           )}
         </>

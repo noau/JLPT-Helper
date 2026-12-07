@@ -127,7 +127,7 @@ export const ASSESSMENT_OPTIONS = [
   {
     value: 'correct',
     label: '正确使用',
-    activeClass: 'border-moss bg-moss-soft text-moss',
+    activeClass: 'border-success bg-success-soft text-success',
   },
   {
     value: 'wrong',
@@ -137,12 +137,12 @@ export const ASSESSMENT_OPTIONS = [
   {
     value: 'unused',
     label: '未使用',
-    activeClass: 'border-line bg-paper text-ink',
+    activeClass: 'border-border-strong bg-surface-sunken text-fg',
   },
   {
     value: 'unsure',
     label: '不确定',
-    activeClass: 'border-sand-ink/40 bg-sand text-sand-ink',
+    activeClass: 'border-warning bg-warning-soft text-warning',
   },
 ] as const
 
