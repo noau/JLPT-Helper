@@ -49,6 +49,7 @@ React 页面
 | `/grammar` | 语法列表 |
 | `/grammar/:id` | 语法详情 |
 | `/practice` | 语法练习（可带 `?level=N5`） |
+| `/writing` | 写作练习（范围抽题 + 自评） |
 | `/reading` | 例句阅读 |
 | `/browse` | 数据浏览与检索（可带 `?q=`） |
 | `/browse/vocab/:id` | 词汇详情 |
@@ -108,6 +109,7 @@ React 页面
 - Zustand 持久化到 localStorage，键名 `jlpt-helper-progress`。
 - 语法进度记录 `status`（new / learning / known）、FSRS `card` 和最后复习时间。
 - 练习答错使用 `Rating.Again`，答对使用 `Rating.Good`；同一语法点在一组练习中只更新一次。
+- 写作练习的草稿（`writingDraft`）和历史（`writingHistory`）也在同一个 store 中持久化，导出/导入进度时会一起包含。
 - persist 会把 `Date` 序列化成字符串，复习前通过 `reviveCard()` 恢复。
 - 支持导出/导入 JSON，应对 iOS 站点数据被清理的情况。
 
