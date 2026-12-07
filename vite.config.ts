@@ -47,16 +47,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
-        runtimeCaching: [
-          {
-            urlPattern: /\/app-data\/.*\.json$/,
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'jlpt-app-data',
-            },
-          },
-        ],
+        // 预缓存全部数据文件，安装后即可完全离线使用。
+        globPatterns: ['**/*.{js,css,html,svg,png,json}'],
+        // reading.n3.json 约 2.6MB，超过 Workbox 默认的 2MB 上限会被跳过。
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),
   ],
