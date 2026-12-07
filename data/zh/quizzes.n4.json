@@ -895,5 +895,21 @@
       "〜つもり",
       "〜までに"
     ]
+  },
+  {
+    "kind": "variant",
+    "grammar_id": "serareru-saserareru",
+    "prompt": "毎日母に野菜を食べ____。",
+    "full_sentence": "毎日母に野菜を食べさせられる。",
+    "sentence_zh": "我每天都被妈妈逼着吃蔬菜。",
+    "answer": "させられる"
+  },
+  {
+    "kind": "variant",
+    "grammar_id": "ku-suru-ni-suru",
+    "prompt": "テレビの音を小さ____。",
+    "full_sentence": "テレビの音を小さくする。",
+    "sentence_zh": "把电视的声音调小。",
+    "answer": "くする"
   }
 ]

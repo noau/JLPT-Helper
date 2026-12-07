@@ -765,5 +765,13 @@
       "〜か（or）",
       "〜で（means）"
     ]
+  },
+  {
+    "kind": "variant",
+    "grammar_id": "nani-mo-nai-dare-mo-nai",
+    "prompt": "冷蔵庫の中には____。",
+    "full_sentence": "冷蔵庫の中には何もない。",
+    "sentence_zh": "冰箱里什么也没有。",
+    "answer": "何もない"
   }
 ]
