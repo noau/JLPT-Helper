@@ -11,9 +11,38 @@ export interface GrammarProgress {
   lastReviewed?: string
 }
 
-interface Settings {
+export type ThemePreference = 'light' | 'dark' | 'system'
+export type FontSizeStep = 'sm' | 'md' | 'lg' | 'xl'
+
+export interface Settings {
   showFurigana: boolean
   showZh: boolean
+  theme: ThemePreference
+  fontSize: FontSizeStep
+}
+
+export const THEME_OPTIONS: ThemePreference[] = ['light', 'dark', 'system']
+export const FONT_SIZE_OPTIONS: FontSizeStep[] = ['sm', 'md', 'lg', 'xl']
+
+export const DEFAULT_SETTINGS: Settings = {
+  showFurigana: true,
+  showZh: true,
+  theme: 'system',
+  fontSize: 'md',
+}
+
+export function sanitizeSettings(raw: unknown): Settings {
+  const value = (raw && typeof raw === 'object' ? raw : {}) as Partial<Settings>
+  return {
+    showFurigana: value.showFurigana ?? DEFAULT_SETTINGS.showFurigana,
+    showZh: value.showZh ?? DEFAULT_SETTINGS.showZh,
+    theme: THEME_OPTIONS.includes(value.theme as ThemePreference)
+      ? (value.theme as ThemePreference)
+      : DEFAULT_SETTINGS.theme,
+    fontSize: FONT_SIZE_OPTIONS.includes(value.fontSize as FontSizeStep)
+      ? (value.fontSize as FontSizeStep)
+      : DEFAULT_SETTINGS.fontSize,
+  }
 }
 
 interface ProgressState {
@@ -52,7 +81,7 @@ export const useProgress = create<ProgressState>()(
     (set, get) => ({
       grammar: initialGrammar,
       favorites: [],
-      settings: { showFurigana: true, showZh: true },
+      settings: DEFAULT_SETTINGS,
       writingDraft: null,
       writingHistory: [],
       reviewGrammar: (id, rating) =>
@@ -95,7 +124,16 @@ export const useProgress = create<ProgressState>()(
       exportState: () => {
         const { grammar, favorites, settings, writingDraft, writingHistory } = get()
         return JSON.stringify(
-          { grammar, favorites, settings, writingDraft, writingHistory },
+          {
+            app: 'jlpt-helper',
+            version: 2,
+            exportedAt: new Date().toISOString(),
+            grammar,
+            favorites,
+            settings,
+            writingDraft,
+            writingHistory,
+          },
           null,
           2,
         )
@@ -107,10 +145,7 @@ export const useProgress = create<ProgressState>()(
           set({
             grammar: data.grammar && typeof data.grammar === 'object' ? data.grammar : {},
             favorites: Array.isArray(data.favorites) ? data.favorites : [],
-            settings: {
-              showFurigana: data.settings?.showFurigana ?? true,
-              showZh: data.settings?.showZh ?? true,
-            },
+            settings: sanitizeSettings(data.settings),
             writingDraft:
               data.writingDraft && typeof data.writingDraft === 'object'
                 ? data.writingDraft
@@ -128,12 +163,22 @@ export const useProgress = create<ProgressState>()(
         set({
           grammar: {},
           favorites: [],
-          settings: { showFurigana: true, showZh: true },
+          settings: DEFAULT_SETTINGS,
           writingDraft: null,
           writingHistory: [],
         }),
     }),
-    { name: 'jlpt-helper-progress', version: 1 },
+    {
+      name: 'jlpt-helper-progress',
+      version: 2,
+      migrate: (persisted, version) => {
+        const state = (persisted ?? {}) as Partial<ProgressState>
+        if (version < 2) {
+          return { ...state, settings: sanitizeSettings(state.settings) } as ProgressState
+        }
+        return state as ProgressState
+      },
+    },
   ),
 )
 

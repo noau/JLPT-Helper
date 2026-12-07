@@ -1,16 +1,26 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { Search, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { loadAllGrammar, loadAllKanji, loadAllVocab } from '../data/loader'
 import type { Grammar, Kanji, Level, Vocab } from '../types'
 import { ACTIVE_LEVELS } from '../types'
 import { posLabels } from '../lib/pos'
 import { buildSearchIndex, searchDocs, type SearchDoc } from '../lib/search'
-import { LevelBadge } from '../components/LevelBadge'
-import { EmptyState, ErrorState, Loading } from '../components/States'
+import { Chip, Segmented } from '../components/ui/Chip'
+import { ListRow } from '../components/ui/ListRow'
+import { SearchField } from '../components/ui/SearchField'
+import { PageHeader } from '../components/ui/Section'
+import { LevelBadge } from '../components/ui/LevelBadge'
+import { EmptyState, ErrorState, Loading } from '../components/ui/States'
 
 type KindFilter = 'all' | 'vocab' | 'kanji' | 'grammar'
 type LevelFilter = Level | 'ALL'
+
+const KIND_LABELS: Record<KindFilter, string> = {
+  all: '全部',
+  vocab: '词汇',
+  kanji: '汉字',
+  grammar: '语法',
+}
 
 interface BrowseRow extends SearchDoc {
   summary: string
@@ -18,14 +28,7 @@ interface BrowseRow extends SearchDoc {
   link: string
 }
 
-function chipClass(active: boolean) {
-  return [
-    'rounded-full border px-3 py-1.5 text-xs transition-colors',
-    active ? 'border-accent bg-accent text-card' : 'border-line bg-card text-muted hover:border-accent/40 hover:text-ink',
-  ].join(' ')
-}
-
-export function Browse() {
+export function Library() {
   const [vocab, setVocab] = useState<Vocab[]>([])
   const [kanji, setKanji] = useState<Kanji[]>([])
   const [grammar, setGrammar] = useState<Grammar[]>([])
@@ -35,6 +38,8 @@ export function Browse() {
   const [level, setLevel] = useState<LevelFilter>('ALL')
   const [visible, setVisible] = useState(40)
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const inputRef = useRef<HTMLInputElement>(null)
   const urlQuery = params.get('q') ?? ''
   const [query, setQuery] = useState(urlQuery)
 
@@ -57,6 +62,10 @@ export function Browse() {
     setQuery(urlQuery)
   }, [urlQuery])
 
+  useEffect(() => {
+    if ((location.state as { focus?: boolean } | null)?.focus) inputRef.current?.focus()
+  }, [location.state])
+
   const rows = useMemo<BrowseRow[]>(() => {
     const vocabRows = vocab.map((entry) => ({
       id: `vocab:${entry.id}`,
@@ -75,7 +84,7 @@ export function Browse() {
       ].join(' '),
       summary: (entry.meanings_zh ?? entry.meanings).join('；'),
       extra: posLabels(entry.pos).join(' · '),
-      link: `/browse/vocab/${entry.id}`,
+      link: `/library/vocab/${entry.id}`,
     }))
     const kanjiRows = kanji.map((entry) => ({
       id: `kanji:${entry.character}`,
@@ -95,7 +104,7 @@ export function Browse() {
       ].join(' '),
       summary: (entry.meanings_zh ?? entry.meanings).join('；'),
       extra: `${entry.strokes} 画 · 部首 ${entry.radical}`,
-      link: `/browse/kanji/${entry.character}`,
+      link: `/library/kanji/${entry.character}`,
     }))
     const grammarRows = grammar.map((entry) => ({
       id: `grammar:${entry.id}`,
@@ -151,7 +160,7 @@ export function Browse() {
   if (loading) return <Loading label="正在加载数据集…" />
   if (error) return <ErrorState message={error} onRetry={retry} />
 
-  const counts = {
+  const counts: Record<KindFilter, number> = {
     all: rows.length,
     vocab: vocab.length,
     kanji: kanji.length,
@@ -159,48 +168,40 @@ export function Browse() {
   }
 
   return (
-    <div className="space-y-5">
-      <header>
-        <h1 className="text-xl font-semibold">浏览与检索</h1>
-        <p className="mt-1 text-sm text-muted">
-          词汇 {vocab.length} · 汉字 {kanji.length} · 语法 {grammar.length}（N5–N3）
-        </p>
-      </header>
+    <div>
+      <PageHeader
+        title="词库"
+        description={`词汇 ${vocab.length} · 汉字 ${kanji.length} · 语法 ${grammar.length}（N5–N3）`}
+      />
 
-      <div className="rounded-2xl border border-line bg-card p-3">
-        <div className="flex items-center gap-2 rounded-xl bg-paper px-3 py-2">
-          <Search size={16} className="text-muted" />
-          <input
-            value={query}
-            onChange={(event) => updateQuery(event.target.value)}
-            placeholder="搜索中文、日文、英文或罗马字…"
-            className="hide-search-cancel w-full bg-transparent text-sm outline-none placeholder:text-muted/70"
-          />
-          {query && (
-            <button onClick={() => updateQuery('')} aria-label="清空搜索" className="text-muted hover:text-ink">
-              <X size={16} />
-            </button>
-          )}
-        </div>
-
-        <div className="mt-3 flex flex-wrap gap-2">
-          {(['all', 'vocab', 'kanji', 'grammar'] as KindFilter[]).map((item) => (
-            <button key={item} onClick={() => setKind(item)} className={chipClass(kind === item)}>
-              {item === 'all' ? '全部' : item === 'vocab' ? '词汇' : item === 'kanji' ? '汉字' : '语法'}
-              <span className="ml-1 opacity-60">{counts[item]}</span>
-            </button>
-          ))}
-        </div>
-        <div className="mt-2 flex flex-wrap gap-2">
+      <div className="sticky top-14 z-10 space-y-2 border-t border-border bg-canvas py-3">
+        <SearchField
+          inputRef={inputRef}
+          value={query}
+          onChange={updateQuery}
+          placeholder="搜索中文、日文、英文或罗马字…"
+          ariaLabel="搜索词库"
+        />
+        <Segmented
+          label="类型"
+          value={kind}
+          onChange={setKind}
+          options={(Object.keys(KIND_LABELS) as KindFilter[]).map((item) => ({
+            value: item,
+            label: KIND_LABELS[item],
+            count: counts[item],
+          }))}
+        />
+        <div className="flex flex-wrap gap-2">
           {(['ALL', ...ACTIVE_LEVELS] as LevelFilter[]).map((item) => (
-            <button key={item} onClick={() => setLevel(item)} className={chipClass(level === item)}>
+            <Chip key={item} active={level === item} onClick={() => setLevel(item)}>
               {item === 'ALL' ? '全部级别' : item}
-            </button>
+            </Chip>
           ))}
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-xs text-muted">
+      <div className="flex items-center justify-between py-2 text-xs text-fg-muted">
         <span>找到 {results.length} 条</span>
         <span>详情页保留英文原文</span>
       </div>
@@ -209,39 +210,36 @@ export function Browse() {
         <EmptyState title="没有找到匹配的数据" hint="试试中文释义、日文词形或英文关键词。" />
       ) : (
         <>
-          <div className="space-y-2">
+          <div className="border-t border-border lg:grid lg:grid-cols-2 lg:gap-x-8">
             {results.slice(0, visible).map((row) => (
-              <Link
+              <ListRow
                 key={row.id}
                 to={row.link}
-                className="flex gap-3 rounded-xl border border-line bg-card p-3.5 transition-colors hover:border-accent/40"
-              >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-paper">
-                  {row.kind === 'kanji' ? (
-                    <span className="jp text-2xl leading-none">{row.title}</span>
-                  ) : (
-                    <span className={`text-xs ${row.kind === 'vocab' ? 'text-moss' : 'text-accent'}`}>
-                      {row.kind === 'vocab' ? '词' : '法'}
-                    </span>
-                  )}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="jp truncate text-[15px] font-medium">{row.title}</span>
-                    <LevelBadge level={row.level} />
-                  </div>
-                  {row.reading && <div className="mt-0.5 truncate text-xs text-muted">{row.reading}</div>}
-                  <p className="mt-1 line-clamp-2 text-sm text-ink/80">{row.summary}</p>
-                  {row.extra && <div className="mt-1 truncate text-[11px] text-muted">{row.extra}</div>}
-                </div>
-              </Link>
+                className="border-b border-border"
+                leading={
+                  <span className="jp flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface-sunken text-xs text-fg-muted">
+                    {row.kind === 'kanji' ? (
+                      <span className="text-lg text-fg">{row.title}</span>
+                    ) : row.kind === 'vocab' ? (
+                      '词'
+                    ) : (
+                      '法'
+                    )}
+                  </span>
+                }
+                title={<span className="jp text-base">{row.title}</span>}
+                trailing={<LevelBadge level={row.level} />}
+                subtitle={<span className="truncate">{row.summary}</span>}
+                meta={[row.reading, row.extra].filter(Boolean).join(' · ')}
+              />
             ))}
           </div>
 
           {visible < results.length && (
             <button
+              type="button"
               onClick={() => setVisible((value) => value + 40)}
-              className="w-full rounded-xl border border-line bg-card py-3 text-sm text-muted hover:text-ink"
+              className="w-full py-4 text-sm text-fg-muted transition-colors hover:text-fg"
             >
               显示更多（还剩 {results.length - visible} 条）
             </button>
