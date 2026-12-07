@@ -1,0 +1,57 @@
+export const POS_ZH: Record<string, string> = {
+  'adj-f': '连体词性形容词',
+  'adj-i': 'い形容词',
+  'adj-ix': 'い形容词（よい/いい类）',
+  'adj-na': 'な形容词',
+  'adj-nari': 'な形容词（文语）',
+  'adj-no': 'の名词',
+  'adj-pn': '连体词',
+  'adj-t': 'たる形容词',
+  adv: '副词',
+  'adv-to': 'と副词',
+  aux: '助动词',
+  'aux-adj': '助形容词',
+  'aux-v': '助动词',
+  conj: '连词',
+  ctr: '量词',
+  exp: '惯用表达',
+  int: '感叹词',
+  n: '名词',
+  'n-pref': '名词（前缀）',
+  'n-suf': '名词（后缀）',
+  num: '数词',
+  pn: '代词',
+  pref: '前缀',
+  prt: '助词',
+  suf: '后缀',
+  v1: '一段动词',
+  'v1-s': '一段动词（くれる类）',
+  v5aru: '五段动词（ある类）',
+  v5b: '五段动词（ぶ）',
+  v5g: '五段动词（ぐ）',
+  v5k: '五段动词（く）',
+  'v5k-s': '五段动词（いく/ゆく）',
+  v5m: '五段动词（む）',
+  v5n: '五段动词（ぬ）',
+  v5r: '五段动词（る）',
+  'v5r-i': '五段动词（る，不规则）',
+  v5s: '五段动词（す）',
+  v5t: '五段动词（つ）',
+  v5u: '五段动词（う）',
+  'v5u-s': '五段动词（う，特殊）',
+  vi: '自动词',
+  vk: 'カ变动词（くる）',
+  vs: 'サ变动词（する）',
+  'vs-i': 'サ变动词（する，内含）',
+  'vs-s': 'サ变动词（する，特殊）',
+  vt: '他动词',
+  vz: '一段动词（ずる）',
+}
+
+export function posLabel(code: string): string {
+  return POS_ZH[code] ?? code
+}
+
+export function posLabels(codes: string[] | undefined): string[] {
+  return (codes ?? []).map(posLabel)
+}

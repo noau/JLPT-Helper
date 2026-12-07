@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f3ec;
+  --color-card: #fffdf8;
+  --color-ink: #1f1b16;
+  --color-muted: #6b6459;
+  --color-line: #e4ded2;
+  --color-accent: #b23a2e;
+  --color-accent-soft: #f6e3de;
+  --color-accent-dark: #8f2b22;
+  --color-moss: #3f6b4f;
+  --color-moss-soft: #e6efe7;
+  --color-sand: #f3e8d2;
+  --color-sand-ink: #8a5a1f;
+  --font-jp: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Source Han Sans JP", sans-serif;
+}
+
+:root {
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-paper);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font: inherit;
+}
+
+.jp {
+  font-family: var(--font-jp);
+}
+
+ruby {
+  ruby-align: center;
+}
+
+ruby rt {
+  font-size: 0.48em;
+  color: var(--color-muted);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: #e9c9c1;
+  color: var(--color-ink);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.hide-search-cancel::-webkit-search-cancel-button {
+  display: none;
+}

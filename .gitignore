@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.venv
+__pycache__
+*.pyc
+data/zh/raw
+public/app-data
+OpenJLPT-main.zip
+.trae-html-share-packages
+.DS_Store
