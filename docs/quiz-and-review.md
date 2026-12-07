@@ -122,7 +122,7 @@ N5 有 22 个语法点不满足条件，因此没有单空填空题：
 
 ## FSRS 复习
 
-实现：`src/store/progress.ts` + `src/pages/GrammarPractice.tsx`
+实现：`src/store/progress.ts` + `src/pages/GrammarPractice.tsx`（路由 `/practice/quiz`）
 
 规则：
 
@@ -134,17 +134,18 @@ N5 有 22 个语法点不满足条件，因此没有单空填空题：
   - 第一次答对仍是 `learning`；累计两次正确后变 `known`
 - 同一语法点在一组 10 题中只更新一次，避免重复刷进度
 - 语法详情页也可以手动选择：忘记 / 模糊 / 记住 / 简单
+- 测验支持键盘操作：数字键 1–4 选择选项，Enter / 空格进入下一题
 
 存储：
 
-- Zustand persist，localStorage 键名 `jlpt-helper-progress`
+- Zustand persist，localStorage 键名 `jlpt-helper-progress`，当前 `version: 2`
 - 保存 `status`、FSRS `card`、`lastReviewed`
 - persist 会把日期序列化为字符串，复习前用 `reviveCard()` 恢复
-- 「我的」页可以导出/导入进度 JSON
+- 「今日」页展示到期队列并可直接评分；「我的」页可以导出/导入进度 JSON
 
 ## 写作练习与自评
 
-页面：`/writing`，实现：`src/pages/Writing.tsx`、`src/lib/writing.ts`。
+页面：`/practice/writing`，实现：`src/pages/Writing.tsx`、`src/lib/writing.ts`。
 
 流程：
 
