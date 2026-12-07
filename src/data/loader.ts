@@ -2,6 +2,7 @@ import type { Grammar, Kanji, Level, Manifest, QuizItem, ReadingItem, Vocab } fr
 import { ACTIVE_LEVELS } from '../types'
 
 const cache = new Map<string, Promise<unknown>>()
+const dataBase = `${import.meta.env.BASE_URL}app-data`
 
 async function fetchJson<T>(path: string): Promise<T> {
   let pending = cache.get(path)
@@ -19,27 +20,27 @@ async function fetchJson<T>(path: string): Promise<T> {
 }
 
 export function loadGrammar(level: Level) {
-  return fetchJson<Grammar[]>(`/app-data/grammar.${level.toLowerCase()}.json`)
+  return fetchJson<Grammar[]>(`${dataBase}/grammar.${level.toLowerCase()}.json`)
 }
 
 export function loadVocab(level: Level) {
-  return fetchJson<Vocab[]>(`/app-data/vocab.${level.toLowerCase()}.json`)
+  return fetchJson<Vocab[]>(`${dataBase}/vocab.${level.toLowerCase()}.json`)
 }
 
 export function loadKanji(level: Level) {
-  return fetchJson<Kanji[]>(`/app-data/kanji.${level.toLowerCase()}.json`)
+  return fetchJson<Kanji[]>(`${dataBase}/kanji.${level.toLowerCase()}.json`)
 }
 
 export function loadReading(level: Level) {
-  return fetchJson<ReadingItem[]>(`/app-data/reading.${level.toLowerCase()}.json`)
+  return fetchJson<ReadingItem[]>(`${dataBase}/reading.${level.toLowerCase()}.json`)
 }
 
 export function loadQuiz(level: Level) {
-  return fetchJson<QuizItem[]>(`/app-data/quiz.${level.toLowerCase()}.json`)
+  return fetchJson<QuizItem[]>(`${dataBase}/quiz.${level.toLowerCase()}.json`)
 }
 
 export function loadManifest() {
-  return fetchJson<Manifest>('/app-data/manifest.json')
+  return fetchJson<Manifest>(`${dataBase}/manifest.json`)
 }
 
 export async function loadAllGrammar(levels: Level[] = ACTIVE_LEVELS) {
