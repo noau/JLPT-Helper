@@ -49,7 +49,7 @@ React 页面
 |---|---|
 | `/` | 今日（到期复习、进度、继续写作、去练习） |
 | `/grammar` | 语法列表 |
-| `/grammar/:id` | 语法详情（桌面端与列表组成主从双栏） |
+| `/grammar/:id` | 语法详情（例句、讲解、AI 详解、接续；桌面端与列表组成主从双栏） |
 | `/practice` | 练习中心 |
 | `/practice/quiz` | 语法测验（可带 `?level=N5`） |
 | `/practice/writing` | 写作练习（范围抽题 + 自评） |
@@ -181,7 +181,8 @@ scripts/
 ├─ build_data.py    合并 overlay、接续本地化、分词
 ├─ build_quizzes.py 合并 LLM/规则题目
 ├─ localize.py      LLM 中文化
-└─ generate_quizzes.py LLM 填空题
+├─ generate_quizzes.py LLM 填空题
+└─ llm.py           接口调用、重试、JSON 解析、进度与并发（两个 LLM 脚本共用）
 
 data/
 ├─ upstream/json/   OpenJLPT 快照
@@ -190,7 +191,7 @@ data/
 
 ## 已知限制
 
-- N4/N3 尚未中文化。
+- N4 / N3 语法已中文化（含 AI 详解），词汇与汉字尚未中文化，页面会回退英文。
 - 部分语法点不适合单空填空，只有释义题。
 - 检索索引在客户端构建，扩到 N1 后可能需要优化。
 - 没有听力、笔顺和云同步。

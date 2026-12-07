@@ -5,10 +5,10 @@
 | 级别 | 释义题 | 填空题 | 合计 | 填空覆盖语法点 |
 |---|---:|---:|---:|---:|
 | N5 | 81 | 59（LLM） | 140 | 59 / 81 |
-| N4 | 98 | 79（规则） | 177 | 47 / 98 |
-| N3 | 101 | 133（规则） | 234 | 68 / 101 |
+| N4 | 98 | 72（LLM 69 + 规则 3） | 170 | 71 / 98 |
+| N3 | 101 | 74（LLM） | 175 | 74 / 101 |
 
-练习页每次从对应级别题库随机抽 10 题。N5 的 81 个语法点全部有释义题；其中 59 个适合单空填空的语法点有 LLM 填空题。
+练习页每次从对应级别题库随机抽 10 题。三个级别的语法点全部有释义题；适合单空填空的语法点（N5 59 个、N4 69 个、N3 74 个）都有 LLM 填空题，N4 另有 3 题来自规则回退。
 
 ## 两种题型
 
@@ -27,11 +27,11 @@
 #### LLM 生成
 
 脚本：`scripts/generate_quizzes.py`
-中间数据：`data/zh/quizzes.n5.json`
+中间数据：`data/zh/quizzes.{n5,n4,n3}.json`
 
 流程：
 
-1. 读取已中文化的 `grammar.n5.json`。
+1. 读取已中文化的 `public/app-data/grammar.{level}.json`（先跑 `localize.py` 再 `npm run data`）。
 2. 为每个语法点提供：句型、中文释义、接续、例句、同级别干扰项候选。
 3. LLM 输出：
    ```json
@@ -44,7 +44,9 @@
      "options": ["〜に（time）", "〜で（place of action）", "〜ごろ", "〜か（or）"]
    }
    ```
-4. `build_quizzes.py` 再次校验并合并进 `public/app-data/quiz.n5.json`。
+4. `build_quizzes.py` 再次校验并合并进 `public/app-data/quiz.{level}.json`。
+
+脚本共用 `scripts/llm.py` 的调用、重试与进度输出，支持 `--workers N` 并发；每批完成即落盘，失败批次可重跑补齐。
 
 #### 单空题适用条件
 
@@ -60,6 +62,8 @@ N5 有 22 个语法点不满足条件，因此没有单空填空题：
 - 多形式并列：`〜ではありません / 〜じゃない`、`〜が好き / 〜が嫌い`
 - 指示词系列：`これ / それ / あれ / どれ`、`この / その / あの / どの`
 - 副词 + 否定/时态：`まだ〜ていない`、`もう〜た`、`あまり〜ない`、`全然〜ない`
+
+N4 有 29 个、N3 有 27 个不满足条件，多为并列形式（`あげる / くれる / もらう`、`〜によって / 〜による`）和前后两段式（`〜ば〜ほど`、`まるで〜ようだ`）。
 
 这些语法点仍有释义题覆盖。要支持它们，需要新增“多空题”或“变体选择题”题型。
 
@@ -175,15 +179,15 @@ N5 有 22 个语法点不满足条件，因此没有单空填空题：
 
 ## 扩展题库
 
-### 给 N4/N3 生成 LLM 填空题
+### 重跑或补齐题目
 
 ```bash
-.venv\Scripts\python.exe scripts/generate_quizzes.py --level n4 --limit 98 --batch 3 --effort high
-.venv\Scripts\python.exe scripts/generate_quizzes.py --level n3 --limit 101 --batch 3 --effort high
+.venv\Scripts\python.exe scripts/generate_quizzes.py --level n4 --limit 98 --batch 3 --effort low --workers 4
+.venv\Scripts\python.exe scripts/generate_quizzes.py --level n3 --limit 101 --batch 3 --effort low --workers 4
 npm run data
 ```
 
-脚本会跳过已有题目的语法点，可重复运行补齐缺口。
+脚本会跳过已有题目的语法点，可重复运行补齐缺口；结束时打印覆盖统计。N4 / N3 已按此跑完（各 69 / 74 个语法点）。
 
 ### 新增题型
 
