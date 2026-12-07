@@ -1,0 +1,899 @@
+[
+  {
+    "grammar_id": "te-ageru",
+    "prompt": "妹の宿題を手伝って____。",
+    "full_sentence": "妹の宿題を手伝ってあげました。",
+    "sentence_zh": "我帮妹妹做了作业。",
+    "answer": "〜てあげる",
+    "options": [
+      "〜てあげる",
+      "〜てみる",
+      "〜なら",
+      "〜はずだ"
+    ]
+  },
+  {
+    "grammar_id": "te-kureru",
+    "prompt": "友達が引っ越しを手伝って____。",
+    "full_sentence": "友達が引っ越しを手伝ってくれた。",
+    "sentence_zh": "朋友帮我搬了家。",
+    "answer": "〜てくれる",
+    "options": [
+      "〜ようになる",
+      "〜はずがない",
+      "〜たら",
+      "〜てくれる"
+    ]
+  },
+  {
+    "grammar_id": "te-morau",
+    "prompt": "友達に写真を撮って____。",
+    "full_sentence": "友達に写真を撮ってもらった。",
+    "sentence_zh": "我请朋友帮我拍了照片。",
+    "answer": "〜てもらう",
+    "options": [
+      "〜と言う",
+      "〜ところだ",
+      "〜てほしい",
+      "〜てもらう"
+    ]
+  },
+  {
+    "grammar_id": "te-iku",
+    "prompt": "これからも日本語の勉強を続けて____。",
+    "full_sentence": "これからも日本語の勉強を続けていく。",
+    "sentence_zh": "今后我也会继续坚持学习日语。",
+    "answer": "〜ていく",
+    "options": [
+      "〜ていく",
+      "〜なさい",
+      "〜出す",
+      "〜ことがある"
+    ]
+  },
+  {
+    "grammar_id": "te-kuru",
+    "prompt": "ちょっとコンビニに行って____。",
+    "full_sentence": "ちょっとコンビニに行ってきます。",
+    "sentence_zh": "我去一下便利店就回来。",
+    "answer": "〜てくる",
+    "options": [
+      "〜てくる",
+      "〜てある",
+      "〜ないで",
+      "〜たばかり"
+    ]
+  },
+  {
+    "grammar_id": "te-oku",
+    "prompt": "旅行の前に、ホテルを予約して____。",
+    "full_sentence": "旅行の前に、ホテルを予約しておきます。",
+    "sentence_zh": "旅行前我会先把酒店预订好。",
+    "answer": "〜ておく",
+    "options": [
+      "〜ところだ",
+      "〜たばかり",
+      "〜ようにする",
+      "〜ておく"
+    ]
+  },
+  {
+    "grammar_id": "te-miru",
+    "prompt": "この料理を一度食べ____？",
+    "full_sentence": "この料理を一度食べてみる？",
+    "sentence_zh": "这道菜要不要尝一次？",
+    "answer": "〜てみる",
+    "options": [
+      "〜みたい",
+      "〜てみる",
+      "〜ために",
+      "〜なら"
+    ]
+  },
+  {
+    "grammar_id": "te-aru",
+    "prompt": "教室の窓が開け____。",
+    "full_sentence": "教室の窓が開けてある。",
+    "sentence_zh": "教室的窗户开着。",
+    "answer": "〜てある",
+    "options": [
+      "〜のに（purpose）",
+      "〜てある",
+      "〜ておく",
+      "〜ので"
+    ]
+  },
+  {
+    "grammar_id": "toki",
+    "prompt": "子どもの____、よく川で泳ぎました。",
+    "full_sentence": "子どものとき、よく川で泳ぎました。",
+    "sentence_zh": "小时候经常在河里游泳。",
+    "answer": "〜とき",
+    "options": [
+      "〜とき",
+      "〜も（emphasis）",
+      "〜おきに",
+      "〜つもり"
+    ]
+  },
+  {
+    "grammar_id": "sou-da-appearance",
+    "prompt": "空が暗いです。雨が降り____。",
+    "full_sentence": "空が暗いです。雨が降りそうです。",
+    "sentence_zh": "天很暗，好像要下雨了。",
+    "answer": "〜そうだ（appearance）",
+    "options": [
+      "〜かもしれない",
+      "〜ようだ",
+      "〜そうだ（appearance）",
+      "〜つもり"
+    ]
+  },
+  {
+    "grammar_id": "sou-da-hearsay",
+    "prompt": "天気予報によると、明日は雪が降る____。",
+    "full_sentence": "天気予報によると、明日は雪が降るそうです。",
+    "sentence_zh": "据天气预报说，明天会下雪。",
+    "answer": "〜そうだ（hearsay）",
+    "options": [
+      "〜そうだ（hearsay）",
+      "〜そうだ（appearance）",
+      "〜おきに",
+      "〜つもり"
+    ]
+  },
+  {
+    "grammar_id": "you-da",
+    "prompt": "外は雨が降っている____。",
+    "full_sentence": "外は雨が降っているようだ。",
+    "sentence_zh": "外面好像在下雨。",
+    "answer": "〜ようだ",
+    "options": [
+      "〜までに",
+      "〜てある",
+      "〜ようだ",
+      "〜はずだ"
+    ]
+  },
+  {
+    "grammar_id": "mitai",
+    "prompt": "隣の部屋に誰か来た____。",
+    "full_sentence": "隣の部屋に誰か来たみたい。",
+    "sentence_zh": "隔壁房间好像有人来了。",
+    "answer": "〜みたい",
+    "options": [
+      "〜ずつ",
+      "〜ことができる",
+      "〜ないで",
+      "〜みたい"
+    ]
+  },
+  {
+    "grammar_id": "sugiru",
+    "prompt": "この靴は私には大き____。",
+    "full_sentence": "この靴は私には大きすぎる。",
+    "sentence_zh": "这双鞋对我来说太大了。",
+    "answer": "〜すぎる",
+    "options": [
+      "〜か（embedded question）",
+      "〜すぎる",
+      "〜中",
+      "〜がる"
+    ]
+  },
+  {
+    "grammar_id": "kata",
+    "prompt": "この機械の使い____を教えてください。",
+    "full_sentence": "この機械の使い方を教えてください。",
+    "sentence_zh": "请告诉我这台机器的使用方法。",
+    "answer": "〜方",
+    "options": [
+      "〜ようになる",
+      "〜たら",
+      "〜すぎる",
+      "〜方"
+    ]
+  },
+  {
+    "grammar_id": "chuu-juu",
+    "prompt": "父は今、電話____です。",
+    "full_sentence": "父は今、電話中です。",
+    "sentence_zh": "父亲现在正在打电话。",
+    "answer": "〜中",
+    "options": [
+      "〜ていく",
+      "〜がする",
+      "〜たらどう",
+      "〜中"
+    ]
+  },
+  {
+    "grammar_id": "tsumori",
+    "prompt": "夏休みに北海道へ旅行する____です。",
+    "full_sentence": "夏休みに北海道へ旅行するつもりです。",
+    "sentence_zh": "暑假我打算去北海道旅行。",
+    "answer": "〜つもり",
+    "options": [
+      "〜たら",
+      "〜ようにする",
+      "〜つもり",
+      "〜ておく"
+    ]
+  },
+  {
+    "grammar_id": "yotei",
+    "prompt": "来月、大阪に引っ越す____です。",
+    "full_sentence": "来月、大阪に引っ越す予定です。",
+    "sentence_zh": "我计划下个月搬到大阪。",
+    "answer": "〜予定",
+    "options": [
+      "〜ことができる",
+      "〜させてください",
+      "〜予定",
+      "〜ておく"
+    ]
+  },
+  {
+    "grammar_id": "koto-ni-suru",
+    "prompt": "健康のために、明日から毎朝歩く____。",
+    "full_sentence": "健康のために、明日から毎朝歩くことにしました。",
+    "sentence_zh": "为了健康，我决定从明天起每天早上散步。",
+    "answer": "〜ことにする",
+    "options": [
+      "〜ないで",
+      "〜たばかり",
+      "〜ことにする",
+      "〜目"
+    ]
+  },
+  {
+    "grammar_id": "koto-ni-naru",
+    "prompt": "来年の春から、大阪の店で働く____。",
+    "full_sentence": "来年の春から、大阪の店で働くことになりました。",
+    "sentence_zh": "已定下明年春天起在大阪的店工作。",
+    "answer": "〜ことになる",
+    "options": [
+      "〜方",
+      "〜ておく",
+      "〜ことになる",
+      "〜ばかり"
+    ]
+  },
+  {
+    "grammar_id": "koto-ga-dekiru",
+    "prompt": "この図書館では、本を二週間借りる____。",
+    "full_sentence": "この図書館では、本を二週間借りることができます。",
+    "sentence_zh": "在这个图书馆，书可以借两周。",
+    "answer": "〜ことができる",
+    "options": [
+      "〜ことができる",
+      "〜(よ)うと思う",
+      "〜がる",
+      "〜がする"
+    ]
+  },
+  {
+    "grammar_id": "you-to-omou",
+    "prompt": "今年の夏は海に行____。",
+    "full_sentence": "今年の夏は海に行こうと思っています。",
+    "sentence_zh": "今年夏天我打算去海边。",
+    "answer": "〜(よ)うと思う",
+    "options": [
+      "〜(よ)うと思う",
+      "〜ことにする",
+      "〜がる",
+      "〜たらどう"
+    ]
+  },
+  {
+    "grammar_id": "na-prohibition",
+    "prompt": "危ないから、この川では泳ぐ____。",
+    "full_sentence": "危ないから、この川では泳ぐな。",
+    "sentence_zh": "很危险，不要在这条河里游泳。",
+    "answer": "〜な（prohibition）",
+    "options": [
+      "〜ことができる",
+      "〜な（prohibition）",
+      "〜ほうがいい",
+      "〜たばかり"
+    ]
+  },
+  {
+    "grammar_id": "nasai",
+    "prompt": "もう九時ですよ。早く寝____。",
+    "full_sentence": "もう九時ですよ。早く寝なさい。",
+    "sentence_zh": "已经九点了，快睡觉吧。",
+    "answer": "〜なさい",
+    "options": [
+      "〜なさい",
+      "〜ようだ",
+      "〜たばかり",
+      "〜てくれる"
+    ]
+  },
+  {
+    "grammar_id": "ba",
+    "prompt": "この道をまっすぐ____、駅に着きます。",
+    "full_sentence": "この道をまっすぐ行けば、駅に着きます。",
+    "sentence_zh": "沿着这条路一直走，就能到车站。",
+    "answer": "〜ば",
+    "options": [
+      "〜ないで",
+      "〜てもらう",
+      "〜おきに",
+      "〜ば"
+    ]
+  },
+  {
+    "grammar_id": "tara",
+    "prompt": "駅に____、電話してください。",
+    "full_sentence": "駅に着いたら、電話してください。",
+    "sentence_zh": "到了车站请给我打电话。",
+    "answer": "〜たら",
+    "options": [
+      "〜たら",
+      "〜ていく",
+      "〜たばかり",
+      "〜がる"
+    ]
+  },
+  {
+    "grammar_id": "nara",
+    "prompt": "京都へ行く____、秋がいいですよ。",
+    "full_sentence": "京都へ行くなら、秋がいいですよ。",
+    "sentence_zh": "如果你要去京都，秋天去比较好。",
+    "answer": "〜なら",
+    "options": [
+      "〜なら",
+      "〜ないで",
+      "〜ことにする",
+      "〜だろう"
+    ]
+  },
+  {
+    "grammar_id": "to",
+    "prompt": "このボタンを押す____、お茶が出ます。",
+    "full_sentence": "このボタンを押すと、お茶が出ます。",
+    "sentence_zh": "按下这个按钮，茶就会出来。",
+    "answer": "〜と（conditional）",
+    "options": [
+      "〜のに（purpose）",
+      "〜ばかり",
+      "〜つもり",
+      "〜と（conditional）"
+    ]
+  },
+  {
+    "grammar_id": "noni-although",
+    "prompt": "一生懸命勉強した____、試験に落ちてしまった。",
+    "full_sentence": "一生懸命勉強したのに、試験に落ちてしまった。",
+    "sentence_zh": "明明拼命学习了，考试却还是没通过。",
+    "answer": "〜のに（although）",
+    "options": [
+      "〜のに（although）",
+      "〜はずがない",
+      "〜そうだ（appearance）",
+      "〜おきに"
+    ]
+  },
+  {
+    "grammar_id": "noni-purpose",
+    "prompt": "家から駅まで歩く____二十分かかります。",
+    "full_sentence": "家から駅まで歩くのに二十分かかります。",
+    "sentence_zh": "从家走到车站要花二十分钟。",
+    "answer": "〜のに（purpose）",
+    "options": [
+      "〜ことがある",
+      "〜のに（purpose）",
+      "〜ところだ",
+      "〜なさい"
+    ]
+  },
+  {
+    "grammar_id": "node",
+    "prompt": "明日はテスト____、今夜は勉強します。",
+    "full_sentence": "明日はテストなので、今夜は勉強します。",
+    "sentence_zh": "因为明天有考试，今晚要学习。",
+    "answer": "〜ので",
+    "options": [
+      "〜のに（although）",
+      "〜つもり",
+      "〜ので",
+      "〜てあげる"
+    ]
+  },
+  {
+    "grammar_id": "te-reason",
+    "prompt": "ニュースを聞い____、びっくりしました。",
+    "full_sentence": "ニュースを聞いて、びっくりしました。",
+    "sentence_zh": "听到那条新闻，我吃了一惊。",
+    "answer": "〜て（reason）",
+    "options": [
+      "〜がる",
+      "〜て（reason）",
+      "〜ばかり",
+      "〜ので"
+    ]
+  },
+  {
+    "grammar_id": "shi",
+    "prompt": "この部屋は広い____、駅から近いし、とても気に入っています。",
+    "full_sentence": "この部屋は広いし、駅から近いし、とても気に入っています。",
+    "sentence_zh": "这个房间又宽敞，离车站又近，我非常喜欢。",
+    "answer": "〜し",
+    "options": [
+      "〜のに（although）",
+      "〜ので",
+      "〜し",
+      "〜はずだ"
+    ]
+  },
+  {
+    "grammar_id": "tame-ni",
+    "prompt": "日本の大学に入る____、毎日勉強しています。",
+    "full_sentence": "日本の大学に入るために、毎日勉強しています。",
+    "sentence_zh": "为了考上日本的大学，我每天都在学习。",
+    "answer": "〜ために",
+    "options": [
+      "〜おきに",
+      "〜てくる",
+      "〜なさい",
+      "〜ために"
+    ]
+  },
+  {
+    "grammar_id": "you-ni",
+    "prompt": "忘れない____、手にメモを書いた。",
+    "full_sentence": "忘れないように、手にメモを書いた。",
+    "sentence_zh": "为了不忘，我把备忘写在了手上。",
+    "answer": "〜ように（purpose）",
+    "options": [
+      "〜のに（purpose）",
+      "〜みたい",
+      "〜ようになる",
+      "〜ように（purpose）"
+    ]
+  },
+  {
+    "grammar_id": "you-ni-suru",
+    "prompt": "これからはお酒を飲まない____。",
+    "full_sentence": "これからはお酒を飲まないようにする。",
+    "sentence_zh": "今后我要尽量不喝酒。",
+    "answer": "〜ようにする",
+    "options": [
+      "〜ために",
+      "〜ようにする",
+      "〜ば",
+      "〜かどうか"
+    ]
+  },
+  {
+    "grammar_id": "you-ni-naru",
+    "prompt": "赤ちゃんはだんだん歩ける____。",
+    "full_sentence": "赤ちゃんはだんだん歩けるようになる。",
+    "sentence_zh": "婴儿渐渐会走路了。",
+    "answer": "〜ようになる",
+    "options": [
+      "〜ことにする",
+      "〜ようにする",
+      "〜ことになる",
+      "〜ようになる"
+    ]
+  },
+  {
+    "grammar_id": "te-hoshii",
+    "prompt": "私は母に早く元気になって____。",
+    "full_sentence": "私は母に早く元気になってほしい。",
+    "sentence_zh": "我希望妈妈早点好起来。",
+    "answer": "〜てほしい",
+    "options": [
+      "〜ことがある",
+      "〜てほしい",
+      "〜ことにする",
+      "〜までに"
+    ]
+  },
+  {
+    "grammar_id": "tagaru",
+    "prompt": "弟はいつも私のゲームをやり____。",
+    "full_sentence": "弟はいつも私のゲームをやりたがる。",
+    "sentence_zh": "弟弟总是想玩我的游戏。",
+    "answer": "〜たがる",
+    "options": [
+      "〜たらどう",
+      "〜たがる",
+      "〜までに",
+      "〜はずだ"
+    ]
+  },
+  {
+    "grammar_id": "garu",
+    "prompt": "妹は暗い所を____。",
+    "full_sentence": "妹は暗い所を怖がる。",
+    "sentence_zh": "妹妹害怕黑暗的地方。",
+    "answer": "〜がる",
+    "options": [
+      "〜そうだ（appearance）",
+      "〜がる",
+      "〜てある",
+      "〜てほしい"
+    ]
+  },
+  {
+    "grammar_id": "kamo-shirenai",
+    "prompt": "空が暗いです。午後から雨が降る____。",
+    "full_sentence": "空が暗いです。午後から雨が降るかもしれない。",
+    "sentence_zh": "天很暗。下午可能会下雨。",
+    "answer": "〜かもしれない",
+    "options": [
+      "〜たがる",
+      "〜たらどう",
+      "〜かもしれない",
+      "〜ばよかった"
+    ]
+  },
+  {
+    "grammar_id": "darou",
+    "prompt": "明日はたぶん晴れる____。",
+    "full_sentence": "明日はたぶん晴れるだろう。",
+    "sentence_zh": "明天大概会晴吧。",
+    "answer": "〜だろう",
+    "options": [
+      "〜ように（purpose）",
+      "〜だろう",
+      "〜おきに",
+      "〜がる"
+    ]
+  },
+  {
+    "grammar_id": "hazu-da",
+    "prompt": "佐藤さんは毎日日本語を勉強しているから、もう漢字が読める____。",
+    "full_sentence": "佐藤さんは毎日日本語を勉強しているから、もう漢字が読めるはずだ。",
+    "sentence_zh": "佐藤每天学习日语，所以应该已经会读汉字了。",
+    "answer": "〜はずだ",
+    "options": [
+      "〜ていく",
+      "〜はずだ",
+      "〜つもり",
+      "〜ば"
+    ]
+  },
+  {
+    "grammar_id": "hazu-ga-nai",
+    "prompt": "田中さんはとても正直な人だから、うそをつく____。",
+    "full_sentence": "田中さんはとても正直な人だから、うそをつくはずがない。",
+    "sentence_zh": "田中是非常诚实的人，不可能撒谎。",
+    "answer": "〜はずがない",
+    "options": [
+      "〜はずがない",
+      "〜そうだ（hearsay）",
+      "〜つもり",
+      "〜ずつ"
+    ]
+  },
+  {
+    "grammar_id": "ka-dou-ka",
+    "prompt": "明日のパーティーに行ける____、まだ分かりません。",
+    "full_sentence": "明日のパーティーに行けるかどうか、まだ分かりません。",
+    "sentence_zh": "明天的聚会能不能去，我还不知道。",
+    "answer": "〜かどうか",
+    "options": [
+      "〜たらどう",
+      "〜はずがない",
+      "〜そうだ（appearance）",
+      "〜かどうか"
+    ]
+  },
+  {
+    "grammar_id": "ka-embedded-question",
+    "prompt": "会議が何時に始まる____、教えてください。",
+    "full_sentence": "会議が何時に始まるか、教えてください。",
+    "sentence_zh": "请告诉我会议几点开始。",
+    "answer": "〜か（embedded question）",
+    "options": [
+      "〜予定",
+      "〜ばかり",
+      "〜ようだ",
+      "〜か（embedded question）"
+    ]
+  },
+  {
+    "grammar_id": "to-omou",
+    "prompt": "この映画はきっと人気が出る____。",
+    "full_sentence": "この映画はきっと人気が出ると思う。",
+    "sentence_zh": "我觉得这部电影一定会很受欢迎。",
+    "answer": "〜と思う",
+    "options": [
+      "〜なさい",
+      "〜つもり",
+      "〜のに（although）",
+      "〜と思う"
+    ]
+  },
+  {
+    "grammar_id": "to-iu-say",
+    "prompt": "母は毎朝「おはよう」____。",
+    "full_sentence": "母は毎朝「おはよう」と言います。",
+    "sentence_zh": "妈妈每天早上说“早上好”。",
+    "answer": "〜と言う",
+    "options": [
+      "〜のに（although）",
+      "〜と言う",
+      "〜つもり",
+      "〜ので"
+    ]
+  },
+  {
+    "grammar_id": "bakari",
+    "prompt": "弟は肉____食べて、野菜を食べません。",
+    "full_sentence": "弟は肉ばかり食べて、野菜を食べません。",
+    "sentence_zh": "弟弟光吃肉，不吃蔬菜。",
+    "answer": "〜ばかり",
+    "options": [
+      "〜ようだ",
+      "〜ばかり",
+      "〜そうだ（appearance）",
+      "〜ても構わない"
+    ]
+  },
+  {
+    "grammar_id": "ta-bakari",
+    "prompt": "さっき昼ご飯を食べ____だから、おなかがいっぱいです。",
+    "full_sentence": "さっき昼ご飯を食べたばかりだから、おなかがいっぱいです。",
+    "sentence_zh": "刚刚吃过午饭，所以肚子很饱。",
+    "answer": "〜たばかり",
+    "options": [
+      "〜たばかり",
+      "〜おきに",
+      "〜はずだ",
+      "〜かもしれない"
+    ]
+  },
+  {
+    "grammar_id": "tokoro-da",
+    "prompt": "今から出かける____。",
+    "full_sentence": "今から出かけるところだ。",
+    "sentence_zh": "我正要出门。",
+    "answer": "〜ところだ",
+    "options": [
+      "〜てもらう",
+      "〜ことにする",
+      "〜ところだ",
+      "〜ので"
+    ]
+  },
+  {
+    "grammar_id": "dasu",
+    "prompt": "さっきまで晴れていたのに、急に雨が降り____。",
+    "full_sentence": "さっきまで晴れていたのに、急に雨が降り出した。",
+    "sentence_zh": "刚才还是晴天，却突然下起雨来了。",
+    "answer": "〜出す",
+    "options": [
+      "〜ないで",
+      "〜出す",
+      "〜てほしい",
+      "〜ていく"
+    ]
+  },
+  {
+    "grammar_id": "zutsu",
+    "prompt": "りんごを一人に二つ____配った。",
+    "full_sentence": "りんごを一人に二つずつ配った。",
+    "sentence_zh": "给每人分了两个苹果。",
+    "answer": "〜ずつ",
+    "options": [
+      "〜つもり",
+      "〜な（prohibition）",
+      "〜ずつ",
+      "〜ておく"
+    ]
+  },
+  {
+    "grammar_id": "mo-emphasis",
+    "prompt": "昨日は十時間____寝てしまった。",
+    "full_sentence": "昨日は十時間も寝てしまった。",
+    "sentence_zh": "昨天竟然睡了整整十个小时。",
+    "answer": "〜も（emphasis）",
+    "options": [
+      "〜かどうか",
+      "〜ことがある",
+      "〜つもり",
+      "〜も（emphasis）"
+    ]
+  },
+  {
+    "grammar_id": "made-ni",
+    "prompt": "レポートは金曜日____出してください。",
+    "full_sentence": "レポートは金曜日までに出してください。",
+    "sentence_zh": "请在周五之前提交报告。",
+    "answer": "〜までに",
+    "options": [
+      "〜とき",
+      "〜までに",
+      "〜ばよかった",
+      "〜ようだ"
+    ]
+  },
+  {
+    "grammar_id": "koto-ga-aru",
+    "prompt": "忙しいときは、朝ご飯を食べない____あります。",
+    "full_sentence": "忙しいときは、朝ご飯を食べないことがあります。",
+    "sentence_zh": "忙的时候，有时不吃早饭。",
+    "answer": "〜ことがある",
+    "options": [
+      "〜ことがある",
+      "〜ようにする",
+      "〜たがる",
+      "〜そうだ（appearance）"
+    ]
+  },
+  {
+    "grammar_id": "sasete-kudasai",
+    "prompt": "すみません、少し考え____。",
+    "full_sentence": "すみません、少し考えさせてください。",
+    "sentence_zh": "不好意思，请让我稍微考虑一下。",
+    "answer": "〜させてください",
+    "options": [
+      "〜はずだ",
+      "〜させてください",
+      "〜目",
+      "〜でも（suggestion）"
+    ]
+  },
+  {
+    "grammar_id": "de-gozaimasu",
+    "prompt": "受付はあちら____。",
+    "full_sentence": "受付はあちらでございます。",
+    "sentence_zh": "接待处在那边。",
+    "answer": "〜でございます",
+    "options": [
+      "〜ばかり",
+      "〜でございます",
+      "〜までに",
+      "〜てくる"
+    ]
+  },
+  {
+    "grammar_id": "te-mo-kamawanai",
+    "prompt": "ここに座っ____。",
+    "full_sentence": "ここに座っても構わない。",
+    "sentence_zh": "坐在这里也没关系。",
+    "answer": "〜ても構わない",
+    "options": [
+      "〜方",
+      "〜ても構わない",
+      "〜ところだ",
+      "〜すぎる"
+    ]
+  },
+  {
+    "grammar_id": "ba-yokatta",
+    "prompt": "もっと早く行け____。",
+    "full_sentence": "もっと早く行けばよかった。",
+    "sentence_zh": "要是早点去就好了。",
+    "answer": "〜ばよかった",
+    "options": [
+      "〜ばよかった",
+      "〜て（reason）",
+      "〜ので",
+      "〜みたい"
+    ]
+  },
+  {
+    "grammar_id": "tara-dou",
+    "prompt": "疲れているなら、少し休んだ____？",
+    "full_sentence": "疲れているなら、少し休んだらどう？",
+    "sentence_zh": "要是累了，稍微休息一下怎么样？",
+    "answer": "〜たらどう",
+    "options": [
+      "〜ば",
+      "〜ために",
+      "〜たらどう",
+      "〜がる"
+    ]
+  },
+  {
+    "grammar_id": "hou-ga-ii",
+    "prompt": "熱があるなら、病院に行った____ですよ。",
+    "full_sentence": "熱があるなら、病院に行ったほうがいいですよ。",
+    "sentence_zh": "要是发烧，最好还是去医院。",
+    "answer": "〜ほうがいい",
+    "options": [
+      "〜ないで",
+      "〜て（reason）",
+      "〜ばかり",
+      "〜ほうがいい"
+    ]
+  },
+  {
+    "grammar_id": "nado",
+    "prompt": "机の上に本やノート____があります。",
+    "full_sentence": "机の上に本やノートなどがあります。",
+    "sentence_zh": "桌子上有书、笔记本等。",
+    "answer": "〜など",
+    "options": [
+      "〜など",
+      "〜ようだ",
+      "〜だろう",
+      "〜そうだ（appearance）"
+    ]
+  },
+  {
+    "grammar_id": "de-mo-suggestion",
+    "prompt": "ちょっと休んで、コーヒー____飲みませんか。",
+    "full_sentence": "ちょっと休んで、コーヒーでも飲みませんか。",
+    "sentence_zh": "稍微休息一下，喝杯咖啡什么的怎么样？",
+    "answer": "〜でも（suggestion）",
+    "options": [
+      "〜ば",
+      "〜てみる",
+      "〜ても構わない",
+      "〜でも（suggestion）"
+    ]
+  },
+  {
+    "grammar_id": "sa",
+    "prompt": "この橋の____はどのくらいですか。",
+    "full_sentence": "この橋の長さはどのくらいですか。",
+    "sentence_zh": "这座桥有多长？",
+    "answer": "〜さ",
+    "options": [
+      "〜と言う",
+      "〜出す",
+      "〜ことにする",
+      "〜さ"
+    ]
+  },
+  {
+    "grammar_id": "me",
+    "prompt": "右から三つ____建物が図書館です。",
+    "full_sentence": "右から三つ目の建物が図書館です。",
+    "sentence_zh": "从右边数第三栋建筑是图书馆。",
+    "answer": "〜目",
+    "options": [
+      "〜ようにする",
+      "〜目",
+      "〜たら",
+      "〜ておく"
+    ]
+  },
+  {
+    "grammar_id": "oki-ni",
+    "prompt": "このバスは十五分____来ます。",
+    "full_sentence": "このバスは十五分おきに来ます。",
+    "sentence_zh": "这趟公交车每十五分钟来一班。",
+    "answer": "〜おきに",
+    "options": [
+      "〜おきに",
+      "〜ために",
+      "〜はずがない",
+      "〜てある"
+    ]
+  },
+  {
+    "grammar_id": "ga-suru",
+    "prompt": "台所からいいにおい____。",
+    "full_sentence": "台所からいいにおいがする。",
+    "sentence_zh": "厨房飘来一股香味。",
+    "answer": "〜がする",
+    "options": [
+      "〜がする",
+      "〜ことがある",
+      "〜ので",
+      "〜ようになる"
+    ]
+  },
+  {
+    "grammar_id": "naide",
+    "prompt": "今朝は朝ご飯を食べ____学校に行った。",
+    "full_sentence": "今朝は朝ご飯を食べないで学校に行った。",
+    "sentence_zh": "今天早上我没吃早饭就去学校了。",
+    "answer": "〜ないで",
+    "options": [
+      "〜みたい",
+      "〜ないで",
+      "〜つもり",
+      "〜までに"
+    ]
+  }
+]
