@@ -1,0 +1,769 @@
+[
+  {
+    "grammar_id": "wa",
+    "prompt": "私____学生です。",
+    "full_sentence": "私は学生です。",
+    "sentence_zh": "我是学生。",
+    "answer": "〜は",
+    "options": [
+      "〜は",
+      "〜よ",
+      "〜を",
+      "〜や"
+    ]
+  },
+  {
+    "grammar_id": "ga-subject",
+    "prompt": "雨____降っています。",
+    "full_sentence": "雨が降っています。",
+    "sentence_zh": "正在下雨。",
+    "answer": "〜が（subject）",
+    "options": [
+      "〜が（subject）",
+      "〜や",
+      "〜て",
+      "〜ます"
+    ]
+  },
+  {
+    "grammar_id": "o",
+    "prompt": "毎朝パン____食べます。",
+    "full_sentence": "毎朝パンを食べます。",
+    "sentence_zh": "每天早上吃面包。",
+    "answer": "〜を",
+    "options": [
+      "〜と（with）",
+      "〜を",
+      "〜や",
+      "〜で（place of action）"
+    ]
+  },
+  {
+    "grammar_id": "ni-destination",
+    "prompt": "毎日バスで学校____行きます。",
+    "full_sentence": "毎日バスで学校に行きます。",
+    "sentence_zh": "每天坐公交车去学校。",
+    "answer": "〜に（destination）",
+    "options": [
+      "〜くて / 〜で",
+      "〜に（destination）",
+      "もう〜た",
+      "〜ない"
+    ]
+  },
+  {
+    "grammar_id": "ni-location",
+    "prompt": "机の上____辞書があります。",
+    "full_sentence": "机の上に辞書があります。",
+    "sentence_zh": "桌子上有一本词典。",
+    "answer": "〜に（place of existence）",
+    "options": [
+      "〜です",
+      "〜ましょう",
+      "〜だ",
+      "〜に（place of existence）"
+    ]
+  },
+  {
+    "grammar_id": "ni-indirect-object",
+    "prompt": "母____手紙を書きます。",
+    "full_sentence": "母に手紙を書きます。",
+    "sentence_zh": "给母亲写信。",
+    "answer": "〜に（indirect object）",
+    "options": [
+      "〜に（indirect object）",
+      "〜ました",
+      "〜をください",
+      "〜た"
+    ]
+  },
+  {
+    "grammar_id": "ni-frequency",
+    "prompt": "一週間____二回、プールで泳ぎます。",
+    "full_sentence": "一週間に二回、プールで泳ぎます。",
+    "sentence_zh": "一周在游泳池游两次。",
+    "answer": "〜に（frequency）",
+    "options": [
+      "〜てから",
+      "〜ました",
+      "〜に（frequency）",
+      "〜がほしい"
+    ]
+  },
+  {
+    "grammar_id": "e",
+    "prompt": "夏休みに北海道____行きます。",
+    "full_sentence": "夏休みに北海道へ行きます。",
+    "sentence_zh": "暑假去北海道。",
+    "answer": "〜へ",
+    "options": [
+      "〜へ",
+      "〜をください",
+      "〜ません",
+      "〜でした"
+    ]
+  },
+  {
+    "grammar_id": "de-place",
+    "prompt": "わたしは毎日図書館____本を読みます。",
+    "full_sentence": "わたしは毎日図書館で本を読みます。",
+    "sentence_zh": "我每天在图书馆看书。",
+    "answer": "〜で（place of action）",
+    "options": [
+      "〜ごろ",
+      "〜に（destination）",
+      "〜で（place of action）",
+      "〜は"
+    ]
+  },
+  {
+    "grammar_id": "de-means",
+    "prompt": "わたしは毎日電車____会社へ行きます。",
+    "full_sentence": "わたしは毎日電車で会社へ行きます。",
+    "sentence_zh": "我每天坐电车去公司。",
+    "answer": "〜で（means）",
+    "options": [
+      "〜ます",
+      "〜に（time）",
+      "〜てください",
+      "〜で（means）"
+    ]
+  },
+  {
+    "grammar_id": "to-and",
+    "prompt": "かばんの中にペン____ノートがあります。",
+    "full_sentence": "かばんの中にペンとノートがあります。",
+    "sentence_zh": "包里有笔和笔记本。",
+    "answer": "〜と（and）",
+    "options": [
+      "〜ませんか",
+      "〜よ",
+      "〜と（and）",
+      "〜くらい / 〜ぐらい（approximately）"
+    ]
+  },
+  {
+    "grammar_id": "to-with",
+    "prompt": "週末、友達____映画を見ました。",
+    "full_sentence": "週末、友達と映画を見ました。",
+    "sentence_zh": "周末我和朋友看了电影。",
+    "answer": "〜と（with）",
+    "options": [
+      "〜でしょう",
+      "〜だ",
+      "〜から（reason）",
+      "〜と（with）"
+    ]
+  },
+  {
+    "grammar_id": "ya",
+    "prompt": "机の上に本____雑誌があります。",
+    "full_sentence": "机の上に本や雑誌があります。",
+    "sentence_zh": "桌子上有书、杂志等。",
+    "answer": "〜や",
+    "options": [
+      "〜ながら（while）",
+      "〜の（possessive）",
+      "〜に（place of existence）",
+      "〜や"
+    ]
+  },
+  {
+    "grammar_id": "ka-or",
+    "prompt": "飲み物はコーヒー____紅茶がいいです。",
+    "full_sentence": "飲み物はコーヒーか紅茶がいいです。",
+    "sentence_zh": "饮料的话，咖啡或红茶都行。",
+    "answer": "〜か（or）",
+    "options": [
+      "〜か（or）",
+      "〜と（with）",
+      "〜や",
+      "〜より"
+    ]
+  },
+  {
+    "grammar_id": "mo",
+    "prompt": "私____学生です。",
+    "full_sentence": "私も学生です。",
+    "sentence_zh": "我也是学生。",
+    "answer": "〜も",
+    "options": [
+      "〜に（destination）",
+      "〜も",
+      "〜を",
+      "〜がほしい"
+    ]
+  },
+  {
+    "grammar_id": "no",
+    "prompt": "これは私____かさです。",
+    "full_sentence": "これは私のかさです。",
+    "sentence_zh": "这是我的伞。",
+    "answer": "〜の（possessive）",
+    "options": [
+      "〜が（subject）",
+      "〜の（possessive）",
+      "〜ました",
+      "〜でした"
+    ]
+  },
+  {
+    "grammar_id": "kara-from",
+    "prompt": "授業は9時____です。",
+    "full_sentence": "授業は9時からです。",
+    "sentence_zh": "课从9点开始。",
+    "answer": "〜から（from）",
+    "options": [
+      "〜から（from）",
+      "〜より",
+      "〜に（time）",
+      "〜だけ"
+    ]
+  },
+  {
+    "grammar_id": "made",
+    "prompt": "昼休みは1時____です。",
+    "full_sentence": "昼休みは1時までです。",
+    "sentence_zh": "午休到一点。",
+    "answer": "〜まで（until）",
+    "options": [
+      "〜たり〜たりする",
+      "〜まで（until）",
+      "全然〜ない",
+      "〜たい"
+    ]
+  },
+  {
+    "grammar_id": "ka-question",
+    "prompt": "これはあなたのかばんです____。",
+    "full_sentence": "これはあなたのかばんですか。",
+    "sentence_zh": "这是你的包吗？",
+    "answer": "〜か（question）",
+    "options": [
+      "〜たことがある",
+      "〜てください",
+      "〜か（question）",
+      "〜まで（until）"
+    ]
+  },
+  {
+    "grammar_id": "ne",
+    "prompt": "今日は暑いです____。",
+    "full_sentence": "今日は暑いですね。",
+    "sentence_zh": "今天很热呢。",
+    "answer": "〜ね",
+    "options": [
+      "〜ね",
+      "〜たり〜たりする",
+      "〜を",
+      "〜てから"
+    ]
+  },
+  {
+    "grammar_id": "yo",
+    "prompt": "このラーメンはとてもおいしいです____。",
+    "full_sentence": "このラーメンはとてもおいしいですよ。",
+    "sentence_zh": "这个拉面非常好吃哦。",
+    "answer": "〜よ",
+    "options": [
+      "〜でしょう",
+      "〜てもいい",
+      "〜よ",
+      "〜がほしい"
+    ]
+  },
+  {
+    "grammar_id": "yori",
+    "prompt": "今日はきのう____寒いです。",
+    "full_sentence": "今日はきのうより寒いです。",
+    "sentence_zh": "今天比昨天冷。",
+    "answer": "〜より",
+    "options": [
+      "〜に（time）",
+      "〜より",
+      "〜は",
+      "〜も"
+    ]
+  },
+  {
+    "grammar_id": "desu",
+    "prompt": "私はマリア____。",
+    "full_sentence": "私はマリアです。",
+    "sentence_zh": "我是玛丽亚。",
+    "answer": "〜です",
+    "options": [
+      "〜に行く",
+      "〜です",
+      "〜で（place of action）",
+      "〜て"
+    ]
+  },
+  {
+    "grammar_id": "da",
+    "prompt": "今日は日曜日____。",
+    "full_sentence": "今日は日曜日だ。",
+    "sentence_zh": "今天是星期日。",
+    "answer": "〜だ",
+    "options": [
+      "〜へ",
+      "〜だ",
+      "〜は",
+      "〜た"
+    ]
+  },
+  {
+    "grammar_id": "deshita",
+    "prompt": "きのうは私の誕生日____。",
+    "full_sentence": "きのうは私の誕生日でした。",
+    "sentence_zh": "昨天是我的生日。",
+    "answer": "〜でした",
+    "options": [
+      "〜より",
+      "〜た",
+      "〜でした",
+      "〜だけ"
+    ]
+  },
+  {
+    "grammar_id": "masu",
+    "prompt": "毎朝コーヒーを飲み____。",
+    "full_sentence": "毎朝コーヒーを飲みます。",
+    "sentence_zh": "每天早上喝咖啡。",
+    "answer": "〜ます",
+    "options": [
+      "〜でした",
+      "〜ます",
+      "〜まで（until）",
+      "〜を"
+    ]
+  },
+  {
+    "grammar_id": "masen",
+    "prompt": "毎日、私はお酒を飲み____。",
+    "full_sentence": "毎日、私はお酒を飲みません。",
+    "sentence_zh": "我每天不喝酒。",
+    "answer": "〜ません",
+    "options": [
+      "〜ませんでした",
+      "〜たことがある",
+      "〜ません",
+      "〜前に"
+    ]
+  },
+  {
+    "grammar_id": "mashita",
+    "prompt": "きのう、友達に会い____。",
+    "full_sentence": "きのう、友達に会いました。",
+    "sentence_zh": "昨天见了朋友。",
+    "answer": "〜ました",
+    "options": [
+      "〜の（possessive）",
+      "〜ました",
+      "〜だ",
+      "〜ましょう"
+    ]
+  },
+  {
+    "grammar_id": "masen-deshita",
+    "prompt": "けさは何も食べ____。",
+    "full_sentence": "けさは何も食べませんでした。",
+    "sentence_zh": "今天早上什么都没吃。",
+    "answer": "〜ませんでした",
+    "options": [
+      "〜ました",
+      "〜でした",
+      "〜ませんでした",
+      "〜から（from）"
+    ]
+  },
+  {
+    "grammar_id": "nai",
+    "prompt": "今日は学校へ行か____。",
+    "full_sentence": "今日は学校へ行かない。",
+    "sentence_zh": "今天不去学校。",
+    "answer": "〜ない",
+    "options": [
+      "〜の（possessive）",
+      "〜ます",
+      "〜ませんでした",
+      "〜ない"
+    ]
+  },
+  {
+    "grammar_id": "ta",
+    "prompt": "週末は家で映画を見____。",
+    "full_sentence": "週末は家で映画を見た。",
+    "sentence_zh": "周末在家看了电影。",
+    "answer": "〜た",
+    "options": [
+      "〜た",
+      "〜が（but）",
+      "〜くて / 〜で",
+      "〜だ"
+    ]
+  },
+  {
+    "grammar_id": "mashou",
+    "prompt": "いっしょに行き____。",
+    "full_sentence": "いっしょに行きましょう。",
+    "sentence_zh": "我们一起去吧。",
+    "answer": "〜ましょう",
+    "options": [
+      "〜ている",
+      "〜てください",
+      "〜ましょう",
+      "〜ないでください"
+    ]
+  },
+  {
+    "grammar_id": "mashou-ka",
+    "prompt": "窓を開け____。",
+    "full_sentence": "窓を開けましょうか。",
+    "sentence_zh": "要我开窗吗？",
+    "answer": "〜ましょうか",
+    "options": [
+      "〜前に",
+      "〜と（with）",
+      "〜ましょうか",
+      "〜に（place of existence）"
+    ]
+  },
+  {
+    "grammar_id": "masen-ka",
+    "prompt": "いっしょに昼ご飯を食べ____。",
+    "full_sentence": "いっしょに昼ご飯を食べませんか。",
+    "sentence_zh": "要不要一起吃午饭？",
+    "answer": "〜ませんか",
+    "options": [
+      "〜まで（until）",
+      "〜ませんか",
+      "〜を",
+      "〜が（subject）"
+    ]
+  },
+  {
+    "grammar_id": "tai",
+    "prompt": "夏休みに沖縄へ行き____です。",
+    "full_sentence": "夏休みに沖縄へ行きたいです。",
+    "sentence_zh": "暑假我想去冲绳。",
+    "answer": "〜たい",
+    "options": [
+      "〜に（destination）",
+      "〜か（or）",
+      "〜です",
+      "〜たい"
+    ]
+  },
+  {
+    "grammar_id": "ga-hoshii",
+    "prompt": "誕生日に何____ですか。",
+    "full_sentence": "誕生日に何がほしいですか。",
+    "sentence_zh": "你生日想要什么？",
+    "answer": "〜がほしい",
+    "options": [
+      "〜がほしい",
+      "〜でしょう",
+      "〜に（indirect object）",
+      "〜は"
+    ]
+  },
+  {
+    "grammar_id": "o-kudasai",
+    "prompt": "すみません、水____。",
+    "full_sentence": "すみません、水をください。",
+    "sentence_zh": "不好意思，请给我水。",
+    "answer": "〜をください",
+    "options": [
+      "〜へ",
+      "〜をください",
+      "〜ました",
+      "〜ません"
+    ]
+  },
+  {
+    "grammar_id": "te-kudasai",
+    "prompt": "もう少しゆっくり話し____。",
+    "full_sentence": "もう少しゆっくり話してください。",
+    "sentence_zh": "请再说慢一点。",
+    "answer": "〜てください",
+    "options": [
+      "〜か（question）",
+      "〜てください",
+      "〜を",
+      "〜に（place of existence）"
+    ]
+  },
+  {
+    "grammar_id": "naide-kudasai",
+    "prompt": "教室で食べ____。",
+    "full_sentence": "教室で食べないでください。",
+    "sentence_zh": "请不要在教室里吃东西。",
+    "answer": "〜ないでください",
+    "options": [
+      "〜が好き / 〜が嫌い",
+      "〜の方が〜より",
+      "〜です",
+      "〜ないでください"
+    ]
+  },
+  {
+    "grammar_id": "te-mo-ii",
+    "prompt": "この辞書を使っ____ですか。",
+    "full_sentence": "この辞書を使ってもいいですか。",
+    "sentence_zh": "我可以用这本词典吗？",
+    "answer": "〜てもいい",
+    "options": [
+      "〜ながら（while）",
+      "〜を",
+      "〜前に",
+      "〜てもいい"
+    ]
+  },
+  {
+    "grammar_id": "te-wa-ikenai",
+    "prompt": "図書館で大きい声で話し____。",
+    "full_sentence": "図書館で大きい声で話してはいけない。",
+    "sentence_zh": "不可以在图书馆大声说话。",
+    "answer": "〜てはいけない",
+    "options": [
+      "〜てはいけない",
+      "〜だけ",
+      "〜が（but）",
+      "〜と（and）"
+    ]
+  },
+  {
+    "grammar_id": "te",
+    "prompt": "朝起き____、顔を洗います。",
+    "full_sentence": "朝起きて、顔を洗います。",
+    "sentence_zh": "早上起床后洗脸。",
+    "answer": "〜て",
+    "options": [
+      "〜も",
+      "〜から（reason）",
+      "〜より",
+      "〜て"
+    ]
+  },
+  {
+    "grammar_id": "te-kara",
+    "prompt": "宿題をし____、テレビを見ます。",
+    "full_sentence": "宿題をしてから、テレビを見ます。",
+    "sentence_zh": "我做完作业后再看电视。",
+    "answer": "〜てから",
+    "options": [
+      "〜か（or）",
+      "〜てから",
+      "〜で（means）",
+      "〜の（possessive）"
+    ]
+  },
+  {
+    "grammar_id": "ta-koto-ga-aru",
+    "prompt": "私は富士山に登っ____。",
+    "full_sentence": "私は富士山に登ったことがある。",
+    "sentence_zh": "我爬过富士山。",
+    "answer": "〜たことがある",
+    "options": [
+      "〜ましょう",
+      "〜ながら（while）",
+      "〜たことがある",
+      "〜たい"
+    ]
+  },
+  {
+    "grammar_id": "mae-ni",
+    "prompt": "寝る____、歯をみがきます。",
+    "full_sentence": "寝る前に、歯をみがきます。",
+    "sentence_zh": "我睡觉前刷牙。",
+    "answer": "〜前に",
+    "options": [
+      "〜ている",
+      "〜てください",
+      "〜前に",
+      "〜ましょう"
+    ]
+  },
+  {
+    "grammar_id": "ato-de",
+    "prompt": "仕事の____、いっしょに飲みに行きませんか。",
+    "full_sentence": "仕事の後で、いっしょに飲みに行きませんか。",
+    "sentence_zh": "下班后一起去喝一杯怎么样？",
+    "answer": "〜後で",
+    "options": [
+      "〜後で",
+      "〜を",
+      "〜へ",
+      "〜より"
+    ]
+  },
+  {
+    "grammar_id": "nagara",
+    "prompt": "音楽を聞き____勉強します。",
+    "full_sentence": "音楽を聞きながら勉強します。",
+    "sentence_zh": "一边听音乐一边学习。",
+    "answer": "〜ながら（while）",
+    "options": [
+      "〜ます",
+      "〜てから",
+      "〜で（means）",
+      "〜ながら（while）"
+    ]
+  },
+  {
+    "grammar_id": "ni-iku",
+    "prompt": "週末、海へ泳ぎ____。",
+    "full_sentence": "週末、海へ泳ぎに行く。",
+    "sentence_zh": "周末去海边游泳。",
+    "answer": "〜に行く",
+    "options": [
+      "〜ごろ",
+      "〜に行く",
+      "〜をください",
+      "〜と（with）"
+    ]
+  },
+  {
+    "grammar_id": "kara-reason",
+    "prompt": "今日は寒い____、コートを着ます。",
+    "full_sentence": "今日は寒いから、コートを着ます。",
+    "sentence_zh": "今天很冷，所以穿大衣。",
+    "answer": "〜から（reason）",
+    "options": [
+      "〜に（destination）",
+      "〜たことがある",
+      "〜ません",
+      "〜から（reason）"
+    ]
+  },
+  {
+    "grammar_id": "deshou",
+    "prompt": "明日は雨が降る____。",
+    "full_sentence": "明日は雨が降るでしょう。",
+    "sentence_zh": "明天大概会下雨吧。",
+    "answer": "〜でしょう",
+    "options": [
+      "〜ながら（while）",
+      "〜が（subject）",
+      "〜に（time）",
+      "〜でしょう"
+    ]
+  },
+  {
+    "grammar_id": "dake",
+    "prompt": "朝はコーヒー____飲みます。",
+    "full_sentence": "朝はコーヒーだけ飲みます。",
+    "sentence_zh": "早上只喝咖啡。",
+    "answer": "〜だけ",
+    "options": [
+      "〜に（indirect object）",
+      "〜だけ",
+      "〜たい",
+      "〜な（na-adjective）"
+    ]
+  },
+  {
+    "grammar_id": "goro",
+    "prompt": "毎朝7時____起きます。",
+    "full_sentence": "毎朝7時ごろ起きます。",
+    "sentence_zh": "每天早上7点左右起床。",
+    "answer": "〜ごろ",
+    "options": [
+      "〜より",
+      "〜ごろ",
+      "〜でしょう",
+      "〜ましょうか"
+    ]
+  },
+  {
+    "grammar_id": "na-na-adjective",
+    "prompt": "京都は有名____町です。",
+    "full_sentence": "京都は有名な町です。",
+    "sentence_zh": "京都是一座有名的城市。",
+    "answer": "〜な（na-adjective）",
+    "options": [
+      "〜な（na-adjective）",
+      "ここ / そこ / あそこ / どこ",
+      "〜たい",
+      "〜た"
+    ]
+  },
+  {
+    "grammar_id": "to-iu-named",
+    "prompt": "これは「さくら」____店です。",
+    "full_sentence": "これは「さくら」という店です。",
+    "sentence_zh": "这是一家叫“樱”的店。",
+    "answer": "〜という（named）",
+    "options": [
+      "〜という（named）",
+      "〜にする（decide）",
+      "〜ではありません / 〜じゃない",
+      "〜たい"
+    ]
+  },
+  {
+    "grammar_id": "ni-time",
+    "prompt": "毎朝7時____起きます。",
+    "full_sentence": "毎朝7時に起きます。",
+    "sentence_zh": "每天早上七点起床。",
+    "answer": "〜に（time）",
+    "options": [
+      "〜と（with）",
+      "〜で（place of action）",
+      "〜や",
+      "〜に（time）"
+    ]
+  },
+  {
+    "grammar_id": "nakute-mo-ii",
+    "prompt": "明日は学校へ来____です。",
+    "full_sentence": "明日は学校へ来なくてもいいです。",
+    "sentence_zh": "明天不用来学校。",
+    "answer": "〜なくてもいい",
+    "options": [
+      "〜たい",
+      "〜て",
+      "〜てください",
+      "〜なくてもいい"
+    ]
+  },
+  {
+    "grammar_id": "te-iru",
+    "prompt": "弟は今、部屋でゲームをし____。",
+    "full_sentence": "弟は今、部屋でゲームをしています。",
+    "sentence_zh": "弟弟现在正在房间里玩游戏。",
+    "answer": "〜ている",
+    "options": [
+      "〜た",
+      "〜ます",
+      "〜ましょう",
+      "〜ている"
+    ]
+  },
+  {
+    "grammar_id": "ga-but",
+    "prompt": "この店は安いです____、あまりおいしくないです。",
+    "full_sentence": "この店は安いですが、あまりおいしくないです。",
+    "sentence_zh": "这家店便宜，但不太好吃。",
+    "answer": "〜が（but）",
+    "options": [
+      "〜は",
+      "〜と（and）",
+      "〜に（place of existence）",
+      "〜が（but）"
+    ]
+  },
+  {
+    "grammar_id": "ni-suru",
+    "prompt": "私はカレー____。",
+    "full_sentence": "私はカレーにします。",
+    "sentence_zh": "我要咖喱。",
+    "answer": "〜にする（decide）",
+    "options": [
+      "〜にする（decide）",
+      "〜が（subject）",
+      "〜か（or）",
+      "〜で（means）"
+    ]
+  }
+]
