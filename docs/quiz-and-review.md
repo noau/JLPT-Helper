@@ -1,0 +1,177 @@
+# 题库与复习
+
+## 当前题库
+
+| 级别 | 释义题 | 填空题 | 合计 | 填空覆盖语法点 |
+|---|---:|---:|---:|---:|
+| N5 | 81 | 59（LLM） | 140 | 59 / 81 |
+| N4 | 98 | 79（规则） | 177 | 47 / 98 |
+| N3 | 101 | 133（规则） | 234 | 68 / 101 |
+
+练习页每次从对应级别题库随机抽 10 题。N5 的 81 个语法点全部有释义题；其中 59 个适合单空填空的语法点有 LLM 填空题。
+
+## 两种题型
+
+### 1. 看释义选语法（meaning）
+
+生成方式：`scripts/build_quizzes.py`
+
+- 每个语法点 1 题。
+- 题干：中文释义（缺失时英文）。
+- 选项：正确句型 + 同级别随机 3 个句型。
+- 答案：正确句型。
+- 附带语法讲解、接续和第一条例句。
+
+### 2. 句型填空（blank）
+
+#### LLM 生成
+
+脚本：`scripts/generate_quizzes.py`
+中间数据：`data/zh/quizzes.n5.json`
+
+流程：
+
+1. 读取已中文化的 `grammar.n5.json`。
+2. 为每个语法点提供：句型、中文释义、接续、例句、同级别干扰项候选。
+3. LLM 输出：
+   ```json
+   {
+     "grammar_id": "ni-time",
+     "prompt": "毎朝7時____起きます。",
+     "full_sentence": "毎朝7時に起きます。",
+     "sentence_zh": "每天早上七点起床。",
+     "answer": "〜に（time）",
+     "options": ["〜に（time）", "〜で（place of action）", "〜ごろ", "〜か（or）"]
+   }
+   ```
+4. `build_quizzes.py` 再次校验并合并进 `public/app-data/quiz.n5.json`。
+
+#### 单空题适用条件
+
+`is_single_blank_pattern()` 只接受：
+
+- 句型中恰好一个 `〜`
+- 不包含 `/` 或 `／`（多形式并列）
+- `〜` 前面没有固定文字（排除 `もう〜た`、`あまり〜ない` 这类前后两段式）
+
+N5 有 22 个语法点不满足条件，因此没有单空填空题：
+
+- 双句型：`〜の方が〜より`、`〜と〜とどちらが`、`〜たり〜たりする`
+- 多形式并列：`〜ではありません / 〜じゃない`、`〜が好き / 〜が嫌い`
+- 指示词系列：`これ / それ / あれ / どれ`、`この / その / あの / どの`
+- 副词 + 否定/时态：`まだ〜ていない`、`もう〜た`、`あまり〜ない`、`全然〜ない`
+
+这些语法点仍有释义题覆盖。要支持它们，需要新增“多空题”或“变体选择题”题型。
+
+#### 校验规则
+
+`build_quizzes.py` 合并时会检查：
+
+- `prompt` 恰好一个 `____`
+- `answer` 与语法点 `pattern` 完全一致
+- 选项 4 个、去重、包含正确答案
+- 选项不能是双句型或带前缀的复合句型
+- `prompt` 的空白前后不能残留目标语法
+- `full_sentence` 必须以 `prompt` 的空白前文开头、后文结尾
+- 不合格的 LLM 题会被丢弃，回退到规则题
+
+#### 规则回退
+
+如果某个语法点没有合格的 LLM 题：
+
+- 从例句中找句型核心（去掉 `〜` 和括号）。
+- 核心原样出现在例句中时，替换为 `____`。
+- 从同级别语法点中选 3 个干扰项。
+- 每个语法点最多 2 题。
+
+规则回退不处理变形、省略或换说法，所以覆盖率较低，但不会产生低置信度题目。
+
+## 题目 JSON
+
+`public/app-data/quiz.n5.json`：
+
+```json
+{
+  "id": "g:ni-time:blank:llm:0",
+  "grammar_id": "ni-time",
+  "level": "N5",
+  "type": "blank",
+  "source": "llm",
+  "prompt": "毎朝7時____起きます。",
+  "options": ["〜に（time）", "〜で（place of action）", "〜ごろ", "〜か（or）"],
+  "answer": "〜に（time）",
+  "explanation": {
+    "pattern": "〜に（time）",
+    "meaning": "at; on; in (a specific point in time)",
+    "meaning_zh": "在……（具体的时间点）",
+    "notes": "Used with clock times...",
+    "notes_zh": "用于钟点、日期、星期和月份...",
+    "formation_zh": "名词 ＋ に"
+  },
+  "example": "毎朝7時に起きます。",
+  "example_zh": "每天早上七点起床。"
+}
+```
+
+字段说明：
+
+- `source`：`llm` 或 `rule`，用于排查质量。
+- `prompt`：页面会按 `____` 拆分并渲染空白下划线。
+- `example`：完整句子，答题后展示。
+- `example_zh`：完整句子的中文翻译。
+
+## FSRS 复习
+
+实现：`src/store/progress.ts` + `src/pages/GrammarPractice.tsx`
+
+规则：
+
+- 练习答错 → `Rating.Again`
+  - 状态标记为 `learning`
+  - 复习卡安排近期再次出现
+- 练习答对 → `Rating.Good`
+  - 更新复习卡
+  - 第一次答对仍是 `learning`；累计两次正确后变 `known`
+- 同一语法点在一组 10 题中只更新一次，避免重复刷进度
+- 语法详情页也可以手动选择：忘记 / 模糊 / 记住 / 简单
+
+存储：
+
+- Zustand persist，localStorage 键名 `jlpt-helper-progress`
+- 保存 `status`、FSRS `card`、`lastReviewed`
+- persist 会把日期序列化为字符串，复习前用 `reviveCard()` 恢复
+- 「我的」页可以导出/导入进度 JSON
+
+## 扩展题库
+
+### 给 N4/N3 生成 LLM 填空题
+
+```bash
+.venv\Scripts\python.exe scripts/generate_quizzes.py --level n4 --limit 98 --batch 3 --effort high
+.venv\Scripts\python.exe scripts/generate_quizzes.py --level n3 --limit 101 --batch 3 --effort high
+npm run data
+```
+
+脚本会跳过已有题目的语法点，可重复运行补齐缺口。
+
+### 新增题型
+
+建议的数据模型：
+
+- `type: "multi-blank"`：`prompt` 含多个 `____`，`answer` 为数组，页面逐个选择。
+- `type: "variant"`：选项是同一语法点的不同变体（例如 `これ / それ / あれ / どれ`），`grammar_id` 仍指向语法点。
+- `type: "conjugation"`：问接续或活用形式，选项为活用后的形式。
+
+新增题型需要同步更新：
+
+- `scripts/build_quizzes.py` 的生成/合并逻辑
+- `src/types.ts` 的 `QuizItem`
+- `src/pages/GrammarPractice.tsx` 的渲染与判分
+
+### 干扰项优化
+
+当前干扰项来自同级别单空语法点，已经过滤多句型，但仍可能偏简单。后续可以：
+
+- 按 `tags` 相似度选择干扰项，例如 `particle` 对 `particle`。
+- 按句型长度/活用类型匹配。
+- 用 LLM 生成“看似合理但语境错误”的干扰项，并做人工抽查。
