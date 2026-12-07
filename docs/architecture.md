@@ -181,7 +181,8 @@ scripts/
 ├─ build_data.py    合并 overlay、接续本地化、分词
 ├─ build_quizzes.py 合并 LLM/规则题目
 ├─ localize.py      LLM 中文化
-├─ generate_quizzes.py LLM 填空题
+├─ generate_quizzes.py LLM 填空题与变体题
+├─ variants.py      并列句型变体拆分与例句匹配
 └─ llm.py           接口调用、重试、JSON 解析、进度与并发（两个 LLM 脚本共用）
 
 data/
