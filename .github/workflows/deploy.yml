@@ -1,8 +1,7 @@
 name: Deploy to GitHub Pages
 
+# 只在手动触发时部署：改动可以先累积在 main 上，确认后再发布到线上。
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
