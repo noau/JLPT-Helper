@@ -141,6 +141,7 @@ export interface WritingDraft {
   word: WritingWordPrompt
   grammars: WritingGrammarPrompt[]
   text: string
+  locked?: boolean
   updatedAt: string
 }
 

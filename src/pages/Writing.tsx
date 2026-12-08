@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, RefreshCw, RotateCcw } from 'lucide-react'
+import { CheckCircle2, Lock, LockOpen, RefreshCw, RotateCcw } from 'lucide-react'
 import { Rating } from 'ts-fsrs'
 import { loadAllGrammar, loadAllVocab } from '../data/loader'
 import type {
@@ -81,10 +81,12 @@ function StepIndicator({ view }: { view: View }) {
 function WordPrompt({
   word,
   canReroll,
+  locked,
   onReroll,
 }: {
   word: WritingWordPrompt
   canReroll: boolean
+  locked: boolean
   onReroll: () => void
 }) {
   return (
@@ -97,7 +99,13 @@ function WordPrompt({
         <div className="flex shrink-0 items-center gap-2">
           <LevelBadge level={word.level} />
           {canReroll && (
-            <Button variant="secondary" size="sm" icon={<RefreshCw size={13} />} onClick={onReroll}>
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={<RefreshCw size={13} />}
+              disabled={locked}
+              onClick={onReroll}
+            >
               换一个
             </Button>
           )}
@@ -117,6 +125,7 @@ function GrammarPromptRow({
   view,
   assessment,
   text,
+  locked,
   onAssess,
   onReroll,
 }: {
@@ -124,6 +133,7 @@ function GrammarPromptRow({
   view: Exclude<View, 'done'>
   assessment?: WritingAssessment
   text: string
+  locked: boolean
   onAssess: (value: WritingAssessment) => void
   onReroll: () => void
 }) {
@@ -154,6 +164,7 @@ function GrammarPromptRow({
           variant="ghost"
           size="sm"
           icon={<RefreshCw size={12} />}
+          disabled={locked}
           onClick={onReroll}
           className="-ml-3 mt-1"
         >
@@ -233,6 +244,7 @@ export function Writing() {
   const [word, setWord] = useState<WritingWordPrompt | null>(null)
   const [grammars, setGrammars] = useState<WritingGrammarPrompt[]>([])
   const [text, setText] = useState('')
+  const [locked, setLocked] = useState(false)
   const [view, setView] = useState<View>('write')
   const [assessments, setAssessments] = useState<Record<string, WritingAssessment>>({})
   const [warning, setWarning] = useState('')
@@ -275,6 +287,7 @@ export function Writing() {
     setLevels(nextLevels)
     setWord(toWordPrompt(nextWord))
     setGrammars(nextGrammars.map(toGrammarPrompt))
+    setLocked(false)
     setText('')
     setAssessments({})
     setView('write')
@@ -294,6 +307,7 @@ export function Writing() {
       setLevels(nextLevels)
       setWord(draft.word)
       setGrammars(draft.grammars)
+      setLocked(Boolean(draft.locked))
       setText(draft.text ?? '')
       setRestoredDraft(true)
       return
@@ -309,12 +323,13 @@ export function Writing() {
         word,
         grammars,
         text,
+        locked,
         updatedAt: new Date().toISOString(),
       }
       saveWritingDraft(next)
     }, 600)
     return () => window.clearTimeout(timer)
-  }, [levels, word, grammars, text, view, saveWritingDraft])
+  }, [levels, word, grammars, text, locked, view, saveWritingDraft])
 
   const charCount = useMemo(() => countChars(text), [text])
   const canSubmit = charCount >= 10
@@ -338,7 +353,7 @@ export function Writing() {
   }
 
   const toggleLevel = (level: Level) => {
-    if (view !== 'write') return
+    if (view !== 'write' || locked) return
     const has = levels.includes(level)
     if (has && levels.length === 1) {
       setWarning('至少保留一个级别。')
@@ -351,7 +366,7 @@ export function Writing() {
   }
 
   const rerollWord = () => {
-    if (view !== 'write' || !word) return
+    if (view !== 'write' || locked || !word) return
     confirmThen('更换单词', '更换单词会清空当前短文。', () => {
       const next = pickWord(vocab, levels, word.id)
       if (!next) return
@@ -366,7 +381,7 @@ export function Writing() {
   }
 
   const rerollAllGrammars = () => {
-    if (view !== 'write') return
+    if (view !== 'write' || locked) return
     confirmThen('更换全部语法', '更换语法会清空当前短文。', () => {
       const next = pickGrammars(
         grammar,
@@ -386,7 +401,7 @@ export function Writing() {
   }
 
   const rerollOneGrammar = (id: string) => {
-    if (view !== 'write') return
+    if (view !== 'write' || locked) return
     confirmThen('更换这条语法', '更换这条语法会清空当前短文。', () => {
       const next = pickOneGrammar(
         grammar,
@@ -420,6 +435,7 @@ export function Writing() {
       word,
       grammars,
       text,
+      locked,
       updatedAt: new Date().toISOString(),
     }
     saveWritingDraft(next)
@@ -504,13 +520,27 @@ export function Writing() {
       <div className="lg:grid lg:grid-cols-[26rem_minmax(0,1fr)] lg:gap-6">
         {/* 宽屏下左侧提示区独立滚动，右侧输入框保持可见。 */}
         <div className="divide-y divide-border border-t border-border lg:sticky lg:top-14 lg:max-h-[calc(100dvh-3.5rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:border-t-0 lg:border-r lg:border-border lg:pr-6">
-          <Section title="训练范围">
+          <Section
+            title="训练范围"
+            action={
+              <Button
+                variant="secondary"
+                size="sm"
+                icon={locked ? <Lock size={13} /> : <LockOpen size={13} />}
+                aria-pressed={locked}
+                disabled={view !== 'write'}
+                onClick={() => setLocked((current) => !current)}
+              >
+                {locked ? '已锁定' : '锁定题目'}
+              </Button>
+            }
+          >
             <div className="flex flex-wrap gap-2">
               {ACTIVE_LEVELS.map((level) => (
                 <Chip
                   key={level}
                   active={levels.includes(level)}
-                  disabled={view !== 'write'}
+                  disabled={view !== 'write' || locked}
                   onClick={() => toggleLevel(level)}
                 >
                   {level}
@@ -518,13 +548,20 @@ export function Writing() {
               ))}
             </div>
             <p className="mt-2 text-xs leading-body text-fg-muted">
-              单词和 5 个语法都从所选范围中抽取，语法不要求和单词同级。
+              {locked
+                ? '题目已锁定，解锁后才能重新抽取或切换级别。'
+                : '单词和 5 个语法都从所选范围中抽取，语法不要求和单词同级。'}
             </p>
           </Section>
 
           {view !== 'done' && (
             <Section title="本次单词">
-              <WordPrompt word={word} canReroll={view === 'write'} onReroll={rerollWord} />
+              <WordPrompt
+                word={word}
+                canReroll={view === 'write'}
+                locked={locked}
+                onReroll={rerollWord}
+              />
             </Section>
           )}
 
@@ -537,6 +574,7 @@ export function Writing() {
                     variant="secondary"
                     size="sm"
                     icon={<RefreshCw size={13} />}
+                    disabled={locked}
                     onClick={rerollAllGrammars}
                   >
                     全部重抽
@@ -554,6 +592,7 @@ export function Writing() {
                     view={view}
                     assessment={assessments[item.id]}
                     text={text}
+                    locked={locked}
                     onAssess={(value) => setAssessment(item.id, value)}
                     onReroll={() => rerollOneGrammar(item.id)}
                   />
