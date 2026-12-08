@@ -16,6 +16,7 @@ import {
 import { cx, PAGE } from '../lib/ui'
 import { isDue, useProgress, type ThemePreference } from '../store/progress'
 import { ReadingSettingsPanel } from './settings/ReadingSettingsPanel'
+import { UpdatePrompt } from './UpdatePrompt'
 
 const NAV_ITEMS = [
   { to: '/', label: '今日', icon: CalendarCheck, end: true },
@@ -223,6 +224,8 @@ export function AppShell() {
         </div>
         <ReadingSettingsPanel />
       </dialog>
+
+      <UpdatePrompt />
     </div>
   )
 }
