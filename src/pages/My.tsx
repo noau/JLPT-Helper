@@ -12,6 +12,18 @@ import { LevelBadge } from '../components/ui/LevelBadge'
 import { ErrorState, Loading, Notice } from '../components/ui/States'
 import { ReadingSettingsPanel } from '../components/settings/ReadingSettingsPanel'
 
+function formatTime(iso: string) {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return iso
+  return date.toLocaleString('zh-CN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
 function CoverageRow({ label, value, total }: { label: string; value: number; total: number }) {
   return (
     <ProgressBar
@@ -101,8 +113,8 @@ export function My() {
     event.target.value = ''
   }
 
-  if (loading) return <Loading label="正在加载学习数据…" />
   if (error) return <ErrorState message={error} onRetry={retry} />
+  if (loading || !manifest) return <Loading label="正在加载学习数据…" />
 
   return (
     <div>
@@ -221,6 +233,23 @@ export function My() {
                 </a>
               </li>
             </ul>
+          </Section>
+
+          <Section title="版本">
+            <dl className="space-y-1.5 text-xs leading-body text-fg-muted">
+              <div className="flex justify-between gap-4">
+                <dt>应用版本</dt>
+                <dd className="text-fg">v{__APP_VERSION__}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt>构建时间</dt>
+                <dd className="text-fg">{formatTime(__BUILD_TIME__)}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt>数据生成</dt>
+                <dd className="text-fg">{formatTime(manifest.generatedAt)}</dd>
+              </div>
+            </dl>
           </Section>
         </div>
       </div>
